@@ -1,873 +1,2250 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="en" class="scroll-smooth">
 <head>
-  <meta charset="utf-8">
-  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anikate Agrawal | Resume & Portfolio</title>
+  <meta name="description" content="Resume & Portfolio of Anikate Agrawal — Teaching Associate (T&D), Full Stack & Java/LLM Developer." />
 
-  <title>My Portfolio</title>
-  <meta content="" name="description">
-  <meta content="" name="keywords">
+  <!-- Google Fonts: Space Grotesk, Plus Jakarta Sans, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
-  <meta name="google-adsense-account" content="ca-pub-6949314281130290">
+  <link rel="icon" type="image/png" href="./img/logo.png">
 
-  <!-- Favicons -->
-  <link href="assets/img/favicon.png" rel="icon">
-  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Space Grotesk"', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            cosmic: {
+              950: '#050814',
+              900: '#080d1e',
+              850: '#0b1124',
+            },
+          },
+        },
+      },
+    };
+  </script>
 
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Roboto:300,300i,400,400i,500,500i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
+  <!-- Three.js CDN (r128) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
-  <!-- Vendor CSS Files -->
-  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
-  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
-  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+  <!-- jsPDF CDN (v2.5.1) for Pure Vector PDF Generation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
-  <!-- google ads -->
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6949314281130290"
-  crossorigin="anonymous"></script>
-  
-  <!-- Template Main CSS File -->
-  <link href="assets/css/style.css" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #050814;
+      --bg-mid: #0b1124;
+      --glass-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.025) 100%);
+      --glass-bg-strong: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.04) 100%);
+      --glass-border-top: rgba(255, 255, 255, 0.24);
+      --glass-border-side: rgba(255, 255, 255, 0.12);
+      --glass-border-bottom: rgba(255, 255, 255, 0.05);
+    }
 
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background: radial-gradient(circle at 20% 0%, #0d1633 0%, #050814 55%, #040610 100%);
+      color: #f1f5f9;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Ambient Aurora Orbs behind the glass */
+    .aurora-container {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .aurora-orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(110px);
+      opacity: 0.34;
+      will-change: transform;
+    }
+
+    .orb-cyan {
+      width: 46vw;
+      height: 46vw;
+      max-width: 650px;
+      max-height: 650px;
+      background: radial-gradient(circle, rgba(6, 182, 212, 0.85), rgba(6, 182, 212, 0));
+      top: -12%;
+      left: -8%;
+      animation: drift1 22s ease-in-out infinite alternate;
+    }
+
+    .orb-violet {
+      width: 50vw;
+      height: 50vw;
+      max-width: 720px;
+      max-height: 720px;
+      background: radial-gradient(circle, rgba(139, 92, 246, 0.8), rgba(139, 92, 246, 0));
+      top: 25%;
+      right: -12%;
+      animation: drift2 26s ease-in-out infinite alternate;
+    }
+
+    .orb-emerald {
+      width: 42vw;
+      height: 42vw;
+      max-width: 600px;
+      max-height: 600px;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.65), rgba(16, 185, 129, 0));
+      bottom: -10%;
+      left: 18%;
+      animation: drift3 24s ease-in-out infinite alternate;
+    }
+
+    .orb-indigo {
+      width: 38vw;
+      height: 38vw;
+      max-width: 520px;
+      max-height: 520px;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.75), rgba(99, 102, 241, 0));
+      top: 55%;
+      left: -10%;
+      animation: drift2 28s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes drift1 {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(8vw, 6vh) scale(1.12); }
+    }
+    @keyframes drift2 {
+      0% { transform: translate(0, 0) scale(1.05); }
+      100% { transform: translate(-7vw, 8vh) scale(0.95); }
+    }
+    @keyframes drift3 {
+      0% { transform: translate(0, 0) scale(0.96); }
+      100% { transform: translate(6vw, -7vh) scale(1.1); }
+    }
+
+    /* Three.js WebGL Background Canvas */
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* Soft Radial Vignette / Scrim for Crisp Foreground Legibility */
+    #bg-scrim {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 75% 65% at 50% 45%, rgba(5, 8, 20, 0.28) 0%, rgba(5, 8, 20, 0.72) 100%);
+    }
+
+    /* Blinking Terminal Cursor */
+    .terminal-cursor {
+      display: inline-block;
+      width: 7px;
+      height: 1em;
+      background-color: #22d3ee;
+      margin-left: 4px;
+      vertical-align: -2px;
+      animation: blinkCursor 1s steps(2, start) infinite;
+    }
+    @keyframes blinkCursor {
+      to { visibility: hidden; }
+    }
+
+    /* Authentic Multi-Layered 3D Glassmorphism */
+    .glass-panel {
+      position: relative;
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px) saturate(150%);
+      -webkit-backdrop-filter: blur(20px) saturate(150%);
+      border-top: 1px solid var(--glass-border-top);
+      border-left: 1px solid var(--glass-border-side);
+      border-right: 1px solid var(--glass-border-bottom);
+      border-bottom: 1px solid var(--glass-border-bottom);
+      box-shadow:
+        0 20px 50px -12px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.16),
+        inset 0 0 24px rgba(255, 255, 255, 0.02);
+      transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.25s ease;
+    }
+
+    .glass-panel:hover {
+      border-top-color: rgba(255, 255, 255, 0.36);
+      border-left-color: rgba(255, 255, 255, 0.2);
+      box-shadow:
+        0 26px 60px -12px rgba(0, 0, 0, 0.78),
+        0 0 32px -8px rgba(56, 189, 248, 0.18),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.25);
+    }
+
+    .glass-pill {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.68) 0%, rgba(15, 23, 42, 0.48) 100%);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-top-color: rgba(255, 255, 255, 0.28);
+      box-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+
+    .glass-chip {
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-top-color: rgba(255, 255, 255, 0.24);
+      transition: all 0.2s ease;
+    }
+
+    .glass-chip:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(56, 189, 248, 0.45);
+      transform: translateY(-1px);
+    }
+
+    /* 3D Tilt & Cursor Specular Glare */
+    .tilt-card {
+      transform-style: preserve-3d;
+      will-change: transform;
+      overflow: hidden;
+    }
+
+    .tilt-glare {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      background: radial-gradient(
+        420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(255, 255, 255, 0.16),
+        rgba(56, 189, 248, 0.06) 35%,
+        transparent 68%
+      );
+      z-index: 2;
+    }
+
+    .tilt-card:hover .tilt-glare {
+      opacity: 1;
+    }
+
+    /* 3D Floating Glassmorphic Profile Avatar Frame */
+    .avatar-3d-wrap {
+      transform: translateZ(24px);
+    }
+
+    .avatar-glass-ring {
+      position: relative;
+      padding: 4px;
+      border-radius: 1.5rem;
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.75), rgba(139, 92, 246, 0.65), rgba(16, 185, 129, 0.75));
+      box-shadow:
+        0 14px 32px -6px rgba(6, 182, 212, 0.35),
+        inset 0 1px 1px rgba(255, 255, 255, 0.5);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .avatar-glass-ring:hover {
+      transform: scale(1.04);
+      box-shadow:
+        0 18px 40px -4px rgba(34, 211, 238, 0.55),
+        0 0 0 3px rgba(34, 211, 238, 0.35);
+    }
+
+    /* Gradient Text */
+    .text-glass-gradient {
+      background: linear-gradient(135deg, #ffffff 0%, #bae6fd 45%, #c4b5fd 78%, #6ee7b7 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Active Nav Link */
+    .nav-link.active {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.22);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+
+    /* Glowing Bar Fill */
+    .bar-fill {
+      transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #050814;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.28);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(56, 189, 248, 0.5);
+    }
+  </style>
 </head>
+<body class="antialiased selection:bg-cyan-500/30 selection:text-white">
+  <!-- Ambient Drifting Aurora Orbs -->
+  <div class="aurora-container" aria-hidden="true">
+    <div class="aurora-orb orb-cyan"></div>
+    <div class="aurora-orb orb-violet"></div>
+    <div class="aurora-orb orb-emerald"></div>
+    <div class="aurora-orb orb-indigo"></div>
+  </div>
 
-<body>
+  <!-- Three.js Real-time 3D Spatial Glass Canvas -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
 
-  <!-- ======= Top Bar ======= -->
-  <section id="topbar" class="d-flex align-items-center">
-    <div class="container d-flex justify-content-center justify-content-md-between">
-      <div class="contact-info d-flex align-items-center">
-        <i class="bi bi-envelope d-flex align-items-center"><a href="mailto:anikateag7316@gmail.com">anikateag7316@gmail.com</a></i>
-        <i class="bi bi-phone d-flex align-items-center ms-4"><span>+91 9358817798</span></i>
+  <!-- Soft Radial Scrim for High Text Contrast -->
+  <div id="bg-scrim" aria-hidden="true"></div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-3 pointer-events-none"></div>
+
+  <!-- Floating Sticky Glassy Pill Navigation Bar -->
+  <header id="navbar" class="fixed top-4 inset-x-0 z-40 px-4 sm:px-6 no-print">
+    <nav class="max-w-6xl mx-auto glass-pill rounded-full px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2">
+      <!-- Brand Logo -->
+      <a href="#hero" class="flex items-center gap-2.5 pl-1 group">
+        <div class="w-9 h-9 rounded-full bg-gradient-to-br from-cyan-400/30 via-indigo-500/30 to-emerald-400/30 border border-white/25 flex items-center justify-center font-display font-bold text-sm text-white shadow-inner group-hover:scale-105 transition">
+          AA
+        </div>
+        <span class="font-display font-semibold text-sm sm:text-base tracking-tight text-white hidden sm:inline">
+          Anikate<span class="text-cyan-400">.</span>
+        </span>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <div class="hidden lg:flex items-center gap-1 text-xs font-medium text-slate-300">
+        <a href="#impact" class="nav-link px-3 py-1.5 rounded-full border border-transparent hover:text-white hover:bg-white/5 transition">Outcomes</a>
+        <a href="#experience" class="nav-link px-3 py-1.5 rounded-full border border-transparent hover:text-white hover:bg-white/5 transition">Experience</a>
+        <a href="#projects" class="nav-link px-3 py-1.5 rounded-full border border-transparent hover:text-white hover:bg-white/5 transition">Projects</a>
+        <a href="#achievements" class="nav-link px-3 py-1.5 rounded-full border border-transparent hover:text-white hover:bg-white/5 transition">Coding Arena</a>
+        <a href="#skills" class="nav-link px-3 py-1.5 rounded-full border border-transparent hover:text-white hover:bg-white/5 transition">Skills</a>
+        <a href="#education" class="nav-link px-3 py-1.5 rounded-full border border-transparent hover:text-white hover:bg-white/5 transition">Education</a>
       </div>
-      <div class="social-links d-none d-md-flex align-items-center">
-        <a href="https://twitter.com/AnikateAgrawal" class="twitter"><i class="bi bi-twitter"></i></a>
-        <a href="https://www.facebook.com/anikate.agrawal.9" class="facebook"><i class="bi bi-facebook"></i></a>
-        <a href="https://www.instagram.com/anikateagrawal/" class="instagram"><i class="bi bi-instagram"></i></a>
-        <a href="https://www.linkedin.com/in/anikate-agrawal-8a03401bb/" class="linkedin"><i class="bi bi-linkedin"></i></i></a>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center gap-2">
+        <!-- 3D Motion Toggle -->
+        <button id="toggle-3d-btn" type="button" title="Pause / Resume 3D Motion"
+          class="glass-chip rounded-full px-3 py-1.5 text-xs font-mono text-cyan-300 flex items-center gap-1.5 cursor-pointer">
+          <span id="motion-dot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span class="hidden sm:inline" id="motion-label">3D On</span>
+        </button>
+
+        <!-- Crisp Vector PDF Download Button -->
+        <button onclick="downloadVectorResumePDF()" type="button" title="Download Crisp Vector PDF Resume"
+          class="glass-chip rounded-full px-3 py-1.5 text-xs font-medium text-slate-200 hover:text-white flex items-center gap-1.5 cursor-pointer">
+          <svg class="w-3.5 h-3.5 text-cyan-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"/>
+          </svg>
+          <span class="hidden md:inline">Download PDF</span>
+        </button>
+
+        <!-- Contact CTA -->
+        <a href="#contact"
+          class="rounded-full px-4 py-1.5 text-xs font-semibold text-slate-950 bg-gradient-to-r from-cyan-300 via-sky-300 to-emerald-300 hover:brightness-110 transition shadow-lg shadow-cyan-500/20">
+          Contact
+        </a>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu"
+          class="lg:hidden glass-chip rounded-full p-2 text-slate-200 cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden max-w-6xl mx-auto mt-2 glass-pill rounded-3xl p-4">
+      <div class="grid grid-cols-2 gap-2 text-sm font-medium text-slate-200">
+        <a href="#impact" class="mobile-nav-link px-3 py-2.5 rounded-2xl hover:bg-white/10">Outcomes</a>
+        <a href="#experience" class="mobile-nav-link px-3 py-2.5 rounded-2xl hover:bg-white/10">Experience</a>
+        <a href="#projects" class="mobile-nav-link px-3 py-2.5 rounded-2xl hover:bg-white/10">Projects</a>
+        <a href="#achievements" class="mobile-nav-link px-3 py-2.5 rounded-2xl hover:bg-white/10">Coding Arena</a>
+        <a href="#skills" class="mobile-nav-link px-3 py-2.5 rounded-2xl hover:bg-white/10">Skills</a>
+        <a href="#education" class="mobile-nav-link px-3 py-2.5 rounded-2xl hover:bg-white/10">Education</a>
       </div>
     </div>
-  </section>
+  </header>
 
-  <!-- ======= Header ======= -->
-  <header id="header" class="d-flex align-items-center">
-    <div class="container d-flex align-items-center justify-content-between">
+  <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-28 pb-20 space-y-24">
 
-      <h1 class="logo"><a href="index.html">Anikate Agrawal<span>.</span></a></h1>
-      <!-- Uncomment below if you prefer to use an image logo -->
-      <!-- <a href="index.html" class="logo"><img src="assets/img/logo.png" alt=""></a>-->
-
-      <nav id="navbar" class="navbar">
-        <ul>
-          <li><a class="nav-link scrollto active" href="#hero">Home</a></li>
-          <li><a class="nav-link scrollto" href="#about">Education</a></li>
-          <li><a class="nav-link scrollto" href="#skills">Skills</a></li>
-          <!-- <li><a class="nav-link scrollto " href="#portfolio">Portfolio</a></li>
-          <li><a class="nav-link scrollto" href="#team">Team</a></li> -->
-          <!-- <li class="dropdown"><a href="#"><span>Drop Down</span> <i class="bi bi-chevron-down"></i></a>
-            <ul>
-              <li><a href="#">Drop Down 1</a></li>
-              <li class="dropdown"><a href="#"><span>Deep Drop Down</span> <i class="bi bi-chevron-right"></i></a>
-                <ul>
-                  <li><a href="#">Deep Drop Down 1</a></li>
-                  <li><a href="#">Deep Drop Down 2</a></li>
-                  <li><a href="#">Deep Drop Down 3</a></li>
-                  <li><a href="#">Deep Drop Down 4</a></li>
-                  <li><a href="#">Deep Drop Down 5</a></li>
-                </ul>
-              </li>
-              <li><a href="#">Drop Down 2</a></li>
-              <li><a href="#">Drop Down 3</a></li>
-              <li><a href="#">Drop Down 4</a></li>
-            </ul>
-          </li> -->
-          <li><a class="nav-link scrollto" href="#contact">Contact</a></li>
-        </ul>
-        <i class="bi bi-list mobile-nav-toggle"></i>
-      </nav><!-- .navbar -->
-
-    </div>
-  </header><!-- End Header -->
-
-  <!-- ======= Hero Section ======= -->
-  <section id="hero" class="d-flex align-items-center">
-    <div class="container" data-aos="zoom-out" data-aos-delay="100">
-      <h1>Welcome to <span>My Website</span></h1>
-      <h2>I am a talented Web Developer.</h2>
-      <div class="d-flex">
-        <a href="#about" class="btn-get-started scrollto">Get Started</a>
-        <!-- <a href="https://www.youtube.com/watch?v=jDDaplaOz7Q" class="glightbox btn-watch-video"><i class="bi bi-play-circle"></i><span>Watch Video</span></a> -->
-      </div>
-    </div>
-  </section><!-- End Hero -->
-
-  <main id="main">
-
-    <!-- ======= Featured Services Section ======= -->
-    <section id="featured-services" class="featured-services">
-      <div class="container" data-aos="fade-up">
-
-        <div class="row">
-          <div class="col-md-6 col-lg-3 d-flex align-items-stretch mb-5 mb-lg-0">
-            <div class="icon-box" data-aos="fade-up" data-aos-delay="100">
-              <div class="icon"><i class="bx bxl-dribbble"></i></div>
-              <h4 class="title"><a href="">Coder</a></h4>
-              <p class="description">I am an active coder and programmer.</p>
-            </div>
-          </div>
-
-          <div class="col-md-6 col-lg-3 d-flex align-items-stretch mb-5 mb-lg-0">
-            <div class="icon-box" data-aos="fade-up" data-aos-delay="200">
-              <div class="icon"><i class="bx bx-file"></i></div>
-              <h4 class="title"><a href="">Problem Solver</a></h4>
-              <p class="description">I love brainstorming and problem solving.</p>
-            </div>
-          </div>
-
-          <div class="col-md-6 col-lg-3 d-flex align-items-stretch mb-5 mb-lg-0">
-            <div class="icon-box" data-aos="fade-up" data-aos-delay="300">
-              <div class="icon"><i class="bx bx-tachometer"></i></div>
-              <h4 class="title"><a href="">Gamer</a></h4>
-              <p class="description">Playing games is my hobby and favourite pastime.</p>
-            </div>
-          </div>
-
-          <div class="col-md-6 col-lg-3 d-flex align-items-stretch mb-5 mb-lg-0">
-            <div class="icon-box" data-aos="fade-up" data-aos-delay="400">
-              <div class="icon"><i class="bx bx-world"></i></div>
-              <h4 class="title"><a href="">Developer</a></h4>
-              <p class="description">My passion is developing new innovative things.</p>
-            </div>
-          </div>
-
+    <!-- ==================== 1. HERO SECTION ==================== -->
+    <section id="hero" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pt-4">
+      <!-- Left Column: Identity & Executive Summary -->
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 glass-chip rounded-full px-4 py-1.5 text-xs sm:text-sm font-mono text-cyan-200">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399] shrink-0"></span>
+          <span><span class="text-emerald-400">&gt;</span> Teaching Associate | Java &amp; LLM Developer | Cloud Ops<span class="terminal-cursor" aria-hidden="true"></span></span>
         </div>
 
-      </div>
-    </section><!-- End Featured Services Section -->
-
-    <!-- ======= About Section ======= -->
-    <section id="about" class="about section-bg">
-      <div class="container" data-aos="fade-up">
-
-        <div class="section-title">
-          <h2>Education</h2>
-          <h3>Find Out More <span>About Me</span></h3>
-          <p>This is all about my educational qualifications.</p>
+        <div class="space-y-3">
+          <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.05] text-glass-gradient">
+            Anikate Agrawal
+          </h1>
+          <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+            Bridging <span class="text-white font-semibold">Full-Stack Engineering</span>, <span class="text-cyan-300 font-semibold">LLM Training (Apple &amp; Meta)</span>, <span class="text-violet-300 font-semibold">Cloud Ops (Zscaler)</span>, and Competitive Programming with high-impact technical mentorship—having trained <span class="text-emerald-300 font-semibold">2,400+ students</span> and driven <span class="text-white font-semibold">1,280+ placement outcomes</span>.
+          </p>
         </div>
 
-        <div class="row">
-          <div class="col-lg-6" data-aos="fade-right" data-aos-delay="100">
-            <img src="assets/img/about.jpg" class="img-fluid" alt="">
+        <!-- Location & Direct Contact Chips -->
+        <div class="flex flex-wrap items-center gap-2.5 text-xs sm:text-sm">
+          <span class="glass-chip rounded-full px-3.5 py-2 text-slate-200 inline-flex items-center gap-2">
+            <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+            </svg>
+            Mathura, 281001, India
+          </span>
+
+          <div class="glass-chip rounded-full pl-3.5 pr-1.5 py-1 inline-flex items-center gap-2">
+            <a href="mailto:anikateag7316@gmail.com" class="text-slate-200 hover:text-cyan-300 transition font-mono text-xs">
+              anikateag7316@gmail.com
+            </a>
+            <button onclick="copyToClipboard('anikateag7316@gmail.com', 'Email')" type="button" title="Copy Email"
+              class="p-1.5 rounded-full bg-white/10 hover:bg-cyan-400/20 text-cyan-300 transition cursor-pointer">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+              </svg>
+            </button>
           </div>
-          <div class="col-lg-6 pt-4 pt-lg-0 content d-flex flex-column justify-content-center" data-aos="fade-up" data-aos-delay="100">
-            <h3>Education</h3>
-            <p class="fst-italic">
-             Always given my best for academic excellence.
+
+          <div class="glass-chip rounded-full pl-3.5 pr-1.5 py-1 inline-flex items-center gap-2">
+            <a href="tel:+919358817798" class="text-slate-200 hover:text-emerald-300 transition font-mono text-xs">
+              +91 9358817798
+            </a>
+            <button onclick="copyToClipboard('+91 9358817798', 'Phone number')" type="button" title="Copy Phone"
+              class="p-1.5 rounded-full bg-white/10 hover:bg-emerald-400/20 text-emerald-300 transition cursor-pointer">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Profile Links Row -->
+        <div class="flex flex-wrap gap-2 pt-1">
+          <a href="https://github.com/anikateagrawal" target="_blank" rel="noopener noreferrer" class="glass-chip rounded-xl px-3.5 py-2 text-xs font-medium text-white hover:text-cyan-300 inline-flex items-center gap-1.5">
+            GitHub <span class="text-slate-400 font-mono">↗</span>
+          </a>
+          <a href="https://www.linkedin.com/in/anikate-agrawal" target="_blank" rel="noopener noreferrer" class="glass-chip rounded-xl px-3.5 py-2 text-xs font-medium text-white hover:text-sky-300 inline-flex items-center gap-1.5">
+            LinkedIn <span class="text-slate-400 font-mono">↗</span>
+          </a>
+          <a href="https://leetcode.com/Anikate_Agrawal/" target="_blank" rel="noopener noreferrer" class="glass-chip rounded-xl px-3.5 py-2 text-xs font-medium text-amber-200 hover:text-amber-300 inline-flex items-center gap-1.5">
+            LeetCode <span class="font-mono text-[10px] opacity-80">1854</span>
+          </a>
+          <a href="https://www.codechef.com/users/anikateagrawal" target="_blank" rel="noopener noreferrer" class="glass-chip rounded-xl px-3.5 py-2 text-xs font-medium text-violet-200 hover:text-violet-300 inline-flex items-center gap-1.5">
+            CodeChef <span class="font-mono text-[10px] opacity-80">4★</span>
+          </a>
+          <a href="https://codeforces.com/profile/anikateagrawal" target="_blank" rel="noopener noreferrer" class="glass-chip rounded-xl px-3.5 py-2 text-xs font-medium text-cyan-200 hover:text-cyan-300 inline-flex items-center gap-1.5">
+            CodeForces <span class="font-mono text-[10px] opacity-80">1577</span>
+          </a>
+          <a href="https://www.hackerrank.com/anikate_agrawal1" target="_blank" rel="noopener noreferrer" class="glass-chip rounded-xl px-3.5 py-2 text-xs font-medium text-emerald-200 hover:text-emerald-300 inline-flex items-center gap-1.5">
+            HackerRank <span class="font-mono text-[10px] opacity-80">Gold</span>
+          </a>
+          <a href="https://tryhackme.com/p/Anikate" target="_blank" rel="noopener noreferrer" class="glass-chip rounded-xl px-3.5 py-2 text-xs font-medium text-rose-200 hover:text-rose-300 inline-flex items-center gap-1.5">
+            TryHackMe <span class="font-mono text-[10px] opacity-80">Top 5%</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Column: Signature 3D Floating Glassy Profile Spotlight & Live Impact Card -->
+      <div class="lg:col-span-5">
+        <div class="glass-panel tilt-card rounded-3xl p-6 sm:p-7 space-y-6">
+          <div class="tilt-glare"></div>
+
+          <!-- 3D Glassmorphic Profile Photo & Spotlight Header -->
+          <div class="relative z-10 flex flex-col sm:flex-row items-center sm:items-center gap-5 border-b border-white/10 pb-5">
+            <!-- 3D Portrait Frame -->
+            <div class="avatar-3d-wrap shrink-0">
+              <div class="avatar-glass-ring group w-24 h-24 sm:w-28 sm:h-28">
+                <div class="relative w-full h-full rounded-[1.25rem] overflow-hidden bg-cosmic-900 border border-white/25">
+                  <img
+                    id="profile-photo"
+                    src="./img/Professional Photo.png"
+                    onerror="this.onerror=null;this.src='https://placehold.co/400x400/0b1124/38bdf8?text=AA';"
+                    alt="Anikate Agrawal Profile Photo"
+                    class="w-full h-full object-cover object-center transition duration-300 group-hover:scale-105"
+                  />
+                  <!-- Subtle Glass Specular Top Highlight -->
+                  <div class="absolute inset-0 bg-gradient-to-tr from-transparent via-white/5 to-white/20 pointer-events-none"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Spotlight Title & Status Badges -->
+            <div class="flex-1 text-center sm:text-left min-w-0 space-y-2">
+              <div>
+                <p class="font-mono text-[11px] uppercase tracking-widest text-cyan-300">Profile Spotlight</p>
+                <h2 class="font-display text-xl font-bold text-white mt-0.5 truncate">Anikate Agrawal</h2>
+                <p class="text-xs text-slate-300 mt-0.5">Live Impact Telemetry &amp; Portfolio</p>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-center sm:justify-start gap-1.5 pt-0.5">
+                <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-cyan-400/15 text-cyan-200 border border-cyan-400/30">
+                  B.Tech CSE &bull; 9.4 CPI
+                </span>
+                <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-400/15 text-emerald-200 border border-emerald-400/30">
+                  LeetCode Knight
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Animated Counters 2x2 Grid -->
+          <div class="relative z-10 grid grid-cols-2 gap-3.5">
+            <div class="rounded-2xl bg-white/[0.04] border border-white/10 p-4">
+              <p class="font-mono text-2xl sm:text-3xl font-bold text-cyan-300">
+                <span class="counter" data-target="2400" data-suffix="+">0</span>
+              </p>
+              <p class="text-xs text-slate-300 mt-1">Students Mentored</p>
+            </div>
+
+            <div class="rounded-2xl bg-white/[0.04] border border-white/10 p-4">
+              <p class="font-mono text-2xl sm:text-3xl font-bold text-emerald-300">
+                <span class="counter" data-target="1286" data-suffix="">0</span>
+              </p>
+              <p class="text-xs text-slate-300 mt-1">Placement Outcomes</p>
+            </div>
+
+            <div class="rounded-2xl bg-white/[0.04] border border-white/10 p-4">
+              <p class="font-mono text-2xl sm:text-3xl font-bold text-violet-300">
+                <span class="counter" data-target="1" data-suffix=" Lakh+">0</span>
+              </p>
+              <p class="text-xs text-slate-300 mt-1">Platform Engagements</p>
+            </div>
+
+            <div class="rounded-2xl bg-white/[0.04] border border-white/10 p-4">
+              <p class="font-mono text-2xl sm:text-3xl font-bold text-amber-300">
+                <span class="counter" data-target="9.4" data-decimals="1" data-suffix=" CPI">0</span>
+              </p>
+              <p class="text-xs text-slate-300 mt-1">B.Tech CSE (GLA)</p>
+            </div>
+          </div>
+
+          <!-- Current Role Mini Strip -->
+          <div class="relative z-10 rounded-2xl bg-gradient-to-r from-cyan-500/10 via-indigo-500/10 to-emerald-500/10 border border-white/10 p-3.5 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <p class="text-xs text-slate-400">Currently at</p>
+              <p class="text-sm font-semibold text-white truncate">GLA University, Mathura</p>
+            </div>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-full bg-emerald-400/15 text-emerald-300 border border-emerald-400/30 shrink-0">
+              Jun 2025 – Present
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. KEY OUTCOMES & PLACEMENT IMPACT DASHBOARD ==================== -->
+    <section id="impact" class="space-y-8 reveal">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-widest text-cyan-400">01 // OUTCOMES &amp; IMPACT</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-1">Key Outcomes &amp; Placement Impact</h2>
+        </div>
+
+        <!-- Interactive Analytics Tabs -->
+        <div class="glass-pill rounded-full p-1 inline-flex flex-wrap gap-1 self-start">
+          <button type="button" data-batch="2026" class="batch-tab px-4 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer bg-cyan-400/20 text-cyan-200 border border-cyan-400/40">
+            Batch 2026 (724+)
+          </button>
+          <button type="button" data-batch="2027" class="batch-tab px-4 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer text-slate-300 hover:text-white border border-transparent">
+            Batch 2027 (562+)
+          </button>
+          <button type="button" data-batch="combined" class="batch-tab px-4 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer text-slate-300 hover:text-white border border-transparent">
+            Combined (1,286+)
+          </button>
+        </div>
+      </div>
+
+      <!-- Placement Chart Glass Container -->
+      <div class="glass-panel rounded-3xl p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+          <div>
+            <h3 id="chart-title" class="font-display text-xl font-bold text-white">Batch 2026 Immersion Training Outcomes</h3>
+            <p id="chart-subtitle" class="text-sm text-slate-400">Executed Immersion Training Program (2025) for 2,400+ students</p>
+          </div>
+          <div class="font-mono text-sm px-3.5 py-1.5 rounded-full bg-white/5 border border-white/15 text-emerald-300 self-start">
+            Total: <span id="chart-total" class="font-bold">724</span> Placements
+          </div>
+        </div>
+
+        <div id="placement-bars" class="space-y-5">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+
+      <!-- 6 Highlight Outcome Glass Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="glass-panel tilt-card rounded-2xl p-5">
+          <div class="tilt-glare"></div>
+          <p class="font-mono text-2xl font-bold text-cyan-300 relative z-10">1,00,000+</p>
+          <h4 class="font-display font-semibold text-white mt-1 relative z-10">Beginner Coders Paradise</h4>
+          <p class="text-xs text-slate-300 mt-1.5 leading-relaxed relative z-10">1 Lakh+ user engagements on the unified placement prep platform (Resume Builder, DSA Visualizer, MCQs).</p>
+        </div>
+
+        <div class="glass-panel tilt-card rounded-2xl p-5">
+          <div class="tilt-glare"></div>
+          <p class="font-mono text-2xl font-bold text-violet-300 relative z-10">360 Students</p>
+          <h4 class="font-display font-semibold text-white mt-1 relative z-10">DSA Champions Cluster Owner</h4>
+          <p class="text-xs text-slate-300 mt-1.5 leading-relaxed relative z-10">Led 2nd-Year cohort tracking LDP, assessment performance, and continuous coding progress.</p>
+        </div>
+
+        <div class="glass-panel tilt-card rounded-2xl p-5">
+          <div class="tilt-glare"></div>
+          <p class="font-mono text-2xl font-bold text-emerald-300 relative z-10">300+ Students</p>
+          <h4 class="font-display font-semibold text-white mt-1 relative z-10">Infinity Champions (ICP)</h4>
+          <p class="text-xs text-slate-300 mt-1.5 leading-relaxed relative z-10">DSA &amp; Competitive Coding Trainer preparing students specifically for HackWithInfy (HWI).</p>
+        </div>
+
+        <div class="glass-panel tilt-card rounded-2xl p-5">
+          <div class="tilt-glare"></div>
+          <p class="font-mono text-2xl font-bold text-sky-300 relative z-10">300 Students</p>
+          <h4 class="font-display font-semibold text-white mt-1 relative z-10">Campus to Corporate (CCTP)</h4>
+          <p class="text-xs text-slate-300 mt-1.5 leading-relaxed relative z-10">Initiated and launched industry-oriented placement readiness training for 6th-semester students.</p>
+        </div>
+
+        <div class="glass-panel tilt-card rounded-2xl p-5">
+          <div class="tilt-glare"></div>
+          <p class="font-mono text-2xl font-bold text-amber-300 relative z-10">2,400+ Records</p>
+          <h4 class="font-display font-semibold text-white mt-1 relative z-10">Analytics &amp; LeetCode Leaderboard</h4>
+          <p class="text-xs text-slate-300 mt-1.5 leading-relaxed relative z-10">Analyzed Immersion Test data into visual insights and built a live LeetCode Leaderboard system.</p>
+        </div>
+
+        <div class="glass-panel tilt-card rounded-2xl p-5">
+          <div class="tilt-glare"></div>
+          <p class="font-mono text-2xl font-bold text-rose-300 relative z-10">Apple &amp; Meta</p>
+          <h4 class="font-display font-semibold text-white mt-1 relative z-10">Enterprise LLM Training</h4>
+          <p class="text-xs text-slate-300 mt-1.5 leading-relaxed relative z-10">Delivered high-precision RLHF &amp; SFT tasks for flagship LLM projects at Turing Enterprises Inc.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. PROFESSIONAL JOURNEY ==================== -->
+    <section id="experience" class="space-y-8 reveal">
+      <div>
+        <p class="font-mono text-xs uppercase tracking-widest text-violet-400">02 // EXPERIENCE</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-1">Professional Journey</h2>
+      </div>
+
+      <div class="relative pl-6 sm:pl-10 space-y-6">
+        <!-- Glowing Glass Timeline Spine -->
+        <div class="absolute left-2 sm:left-3.5 top-2 bottom-2 w-0.5 bg-gradient-to-b from-cyan-400 via-violet-500 to-emerald-400 opacity-60"></div>
+
+        <!-- Role 1: GLA University -->
+        <article class="relative glass-panel rounded-3xl p-6 sm:p-7">
+          <span class="absolute -left-[25px] sm:-left-[35px] top-7 w-4 h-4 rounded-full bg-cyan-400 shadow-[0_0_16px_#22d3ee] border-2 border-cosmic-950"></span>
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+            <div>
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-white">Teaching Associate (T&amp;D)</h3>
+              <p class="text-cyan-300 font-medium text-sm sm:text-base">GLA University, Mathura</p>
+            </div>
+            <span class="font-mono text-xs px-3 py-1 rounded-full bg-cyan-400/15 text-cyan-200 border border-cyan-400/30 self-start">
+              June 2025 – Present
+            </span>
+          </div>
+
+          <!-- Skill Pills -->
+          <div class="flex flex-wrap gap-1.5 mt-4">
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-slate-200">Java</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-slate-200">DSA &amp; CP</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-slate-200">Student Management</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-slate-200">Communication</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-slate-200">Data Analysis</span>
+          </div>
+
+          <ul class="mt-5 grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-2.5 text-sm text-slate-300 list-disc pl-4 marker:text-cyan-400">
+            <li>DSA Champions Cluster Owner of 360 students in 2nd Year tracking LDP, assessment performance, and learning progress.</li>
+            <li>Contributed to Batch 2027 placements: 257 in Cognizant, 138 in Capgemini, and 167 in Infosys.</li>
+            <li>Executed Immersion Training Program (2025) for 2,400+ students (Batch 2026), driving 312 placements in Capgemini, 242 in Cognizant, and 170 in Accenture.</li>
+            <li>Prepared training website <span class="text-white font-medium">Beginner Coders Paradise</span> with Resume Builder, DSA Visualizer, Company Specific Prep, and MCQs Prep.</li>
+            <li>Served as DSA &amp; Competitive Coding Trainer in Infinity Champions Program (ICP), preparing 300+ students for HackWithInfy (HWI).</li>
+            <li>Initiated and launched Campus to Corporate Training Program (CCTP) for 300 6th-semester students focusing on industry readiness.</li>
+            <li>Managed and analyzed performance data of 2,400+ students from Immersion Tests, generating analytical reports and visual insights.</li>
+            <li>Designed and maintained a LeetCode Leaderboard system to monitor and encourage competitive programming.</li>
+            <li>Developed coding assessment questions on SDC AI (GLA Test Portal), conducted feature testing, and identified system bugs.</li>
+            <li>Designed and developed training content and assessments for coding, aptitude, and technical problem solving.</li>
+          </ul>
+        </article>
+
+        <!-- Role 2: Turing Enterprises Inc. -->
+        <article class="relative glass-panel rounded-3xl p-6 sm:p-7">
+          <span class="absolute -left-[25px] sm:-left-[35px] top-7 w-4 h-4 rounded-full bg-violet-400 shadow-[0_0_16px_#a78bfa] border-2 border-cosmic-950"></span>
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+            <div>
+              <h3 class="font-display text-xl font-bold text-white">Java Developer</h3>
+              <p class="text-violet-300 font-medium text-sm sm:text-base">Turing Enterprises Inc.</p>
+            </div>
+            <span class="font-mono text-xs px-3 py-1 rounded-full bg-violet-400/15 text-violet-200 border border-violet-400/30 self-start">
+              September 2024 – April 2025
+            </span>
+          </div>
+          <div class="flex flex-wrap gap-1.5 mt-3">
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-slate-200">LLM</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-slate-200">Java</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-slate-200">Prompt Engineering</span>
+          </div>
+          <ul class="mt-4 space-y-2 text-sm text-slate-300 list-disc pl-4 marker:text-violet-400">
+            <li>LLM Trainer handling Reinforcement Learning from Human Feedback (RLHF) and Supervised Fine Tuning (SFT) tasks.</li>
+            <li>Worked on flagship <span class="text-white font-medium">Apple</span> and <span class="text-white font-medium">Meta</span> LLM projects.</li>
+          </ul>
+        </article>
+
+        <!-- Role 3: Zscaler -->
+        <article class="relative glass-panel rounded-3xl p-6 sm:p-7">
+          <span class="absolute -left-[25px] sm:-left-[35px] top-7 w-4 h-4 rounded-full bg-sky-400 shadow-[0_0_16px_#38bdf8] border-2 border-cosmic-950"></span>
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+            <div>
+              <h3 class="font-display text-xl font-bold text-white">Cloud Ops Intern</h3>
+              <p class="text-sky-300 font-medium text-sm sm:text-base">Zscaler Softech India Private Limited</p>
+            </div>
+            <span class="font-mono text-xs px-3 py-1 rounded-full bg-sky-400/15 text-sky-200 border border-sky-400/30 self-start">
+              February 2024 – August 2024
+            </span>
+          </div>
+          <div class="flex flex-wrap gap-1.5 mt-3">
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-slate-200">Python Automation</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-slate-200">Nagios</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-slate-200">Jira</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-slate-200">PagerDuty</span>
+          </div>
+          <ul class="mt-4 space-y-2 text-sm text-slate-300 list-disc pl-4 marker:text-sky-400">
+            <li>Created automation scripts using Python modules to gather data from websites and integrate it into operational workflows.</li>
+            <li>Built familiarity with cloud-based cybersecurity operations using Zscaler.</li>
+            <li>Wrote custom monitoring Python scripts to check host and instance-level services using Nagios.</li>
+          </ul>
+        </article>
+
+        <!-- Role 4: Infosys Springboard & Role 5: Tutor.com -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <article class="relative glass-panel rounded-3xl p-6">
+            <span class="absolute -left-[25px] sm:-left-[35px] top-7 w-4 h-4 rounded-full bg-emerald-400 shadow-[0_0_16px_#34d399] border-2 border-cosmic-950"></span>
+            <div class="flex flex-col gap-1">
+              <span class="font-mono text-[11px] text-emerald-300">January 2023 – May 2023</span>
+              <h3 class="font-display text-lg font-bold text-white">Coding Question Bank Intern</h3>
+              <p class="text-slate-300 text-sm">Infosys Springboard Internship</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5 mt-3">
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-white/5 border border-white/10 text-slate-200">Java</span>
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-white/5 border border-white/10 text-slate-200">Python</span>
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-white/5 border border-white/10 text-slate-200">DSA</span>
+            </div>
+            <p class="mt-3 text-sm text-slate-300">Created a hands-on coding question bank designed for online coding contests and student evaluations.</p>
+          </article>
+
+          <article class="relative glass-panel rounded-3xl p-6">
+            <div class="flex flex-col gap-1">
+              <span class="font-mono text-[11px] text-amber-300">Freelance Mentorship</span>
+              <h3 class="font-display text-lg font-bold text-white">Freelance Tutor</h3>
+              <p class="text-slate-300 text-sm">Tutor.com (Trivium Eduservices)</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5 mt-3">
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-white/5 border border-white/10 text-slate-200">1-on-1 Tutoring</span>
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-white/5 border border-white/10 text-slate-200">CS &amp; Coding</span>
+            </div>
+            <p class="mt-3 text-sm text-slate-300">Provided 1-on-1 freelance technical tutoring on Tutor.com as part of Trivium Eduservices.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. FEATURED PORTFOLIO PROJECTS ==================== -->
+    <section id="projects" class="space-y-8 reveal">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-widest text-emerald-400">03 // PROJECTS</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-1">Featured Portfolio Projects</h2>
+        </div>
+
+        <!-- Project Filter Tabs -->
+        <div class="glass-pill rounded-full p-1 inline-flex flex-wrap gap-1 self-start">
+          <button type="button" data-filter="all" class="project-filter px-4 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer bg-white/15 text-white border border-white/25">All</button>
+          <button type="button" data-filter="fullstack" class="project-filter px-4 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer text-slate-300 hover:text-white border border-transparent">Full Stack</button>
+          <button type="button" data-filter="aiml" class="project-filter px-4 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer text-slate-300 hover:text-white border border-transparent">AI / ML</button>
+          <button type="button" data-filter="edtech" class="project-filter px-4 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer text-slate-300 hover:text-white border border-transparent">EdTech</button>
+        </div>
+      </div>
+
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Project 1 -->
+        <article data-category="fullstack edtech" class="project-card glass-panel tilt-card rounded-3xl p-6 flex flex-col justify-between gap-5">
+          <div class="tilt-glare"></div>
+          <div class="relative z-10 space-y-3">
+            <div class="flex items-center justify-between gap-2 text-xs font-mono">
+              <span class="px-2.5 py-1 rounded-full bg-cyan-400/15 text-cyan-300 border border-cyan-400/30">EdTech &bull; Full Stack</span>
+              <span class="text-slate-400">Sep 2026 – Present</span>
+            </div>
+            <h3 class="font-display text-2xl font-bold text-white">Beginner Coders Paradise</h3>
+            <p class="text-xs font-mono text-emerald-300">Full Stack Developer &bull; Team Size: 2 &bull; 1 Lakh+ Engagements</p>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Complete training website for company placement preparation featuring a Resume Builder, Communication Activities, interactive DSA Visualizer, Company Specific Prep, and MCQs.
             </p>
-            <ul>
-              <li>
-                <i class="bx bx-world"></i>
-                <div>
-                  <h5>2020-2024</h5>
-                  <p>B.Tech in Computer Science & Engineering from GLA University with 9.6 CPI</p>
-                </div>
-              </li>
-              <li>
-                <i class="bx bx-world"></i>
-                <div>
-                  <h5>2018-2020</h5>
-                  <p>12th from Sacred Heart Convent Higher Secondary School which is affiliated to ISC Board with 95% marks</p>
-                </div>
-              </li>
-              <li>
-                <i class="bx bx-world"></i>
-                <div>
-                  <h5>2016-2018</h5>
-                  <p>10th from Sacred Heart Convent Higher Secondary School which is affiliated to ICSE Board with 96% marks</p>
-                </div>
-              </li>
-            </ul>
-            <!-- <p>
-              Ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate
-              velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in
-              culpa qui officia deserunt mollit anim id est laborum
-            </p> -->
-          </div>
-        </div>
-
-      </div>
-    </section><!-- End About Section -->
-
-    <!-- ======= Skills Section ======= -->
-    <section id="skills" class="skills">
-      <div class="container" data-aos="fade-up">
-
-        <div class="row skills-content">
-          <h1>Skills</h1>
-          <div class="col-lg-6">
-
-            <div class="progress">
-              <span class="skill">HTML <i class="val">90%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div>
-
-            <div class="progress">
-              <span class="skill">CSS <i class="val">90%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div>
-
-            <div class="progress">
-              <span class="skill">JavaScript <i class="val">75%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div>
-
-          </div>
-
-          <div class="col-lg-6">
-
-            <div class="progress">
-              <span class="skill">Java <i class="val">80%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div>
-
-            <div class="progress">
-              <span class="skill">Python <i class="val">90%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div>
-
-            <div class="progress">
-              <span class="skill">C <i class="val">85%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div>
-
-          </div>
-
-        </div>
-
-      </div>
-    </section><!-- End Skills Section -->
-
-    <!-- ======= Counts Section ======= -->
-    <section id="counts" class="counts">
-      <div class="container" data-aos="fade-up">
-        <h1>Github Contribution</h1><br>
-        <div class="row">
-
-          <div class="col-lg-3 col-md-6">
-            <div class="count-box">
-              <i class="bi bi-emoji-smile"></i>
-              <span data-purecounter-start="0" data-purecounter-end="7" data-purecounter-duration="1" class="purecounter"></span>
-              <p>Repositories</p>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-slate-200">HTML</span>
+              <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-slate-200">JavaScript</span>
+              <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-slate-200">Tailwind CSS</span>
+              <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-slate-200">Node.js</span>
+              <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-slate-200">Express</span>
+              <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-slate-200">Excel</span>
             </div>
           </div>
+          <div class="relative z-10 pt-2">
+            <a href="https://beginner-coders-paradise.vercel.app/" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold text-slate-950 bg-gradient-to-r from-cyan-300 to-emerald-300 hover:brightness-110 transition shadow-lg shadow-cyan-500/20">
+              Launch Live Platform
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10"/></svg>
+            </a>
+          </div>
+        </article>
 
-          <div class="col-lg-3 col-md-6 mt-5 mt-md-0">
-            <div class="count-box">
-              <i class="bi bi-journal-richtext"></i>
-              <span data-purecounter-start="0" data-purecounter-end="151" data-purecounter-duration="1" class="purecounter"></span>
-              <p>Contributions</p>
+        <!-- Project 2 -->
+        <article data-category="fullstack aiml" class="project-card glass-panel tilt-card rounded-3xl p-6 flex flex-col justify-between gap-5">
+          <div class="tilt-glare"></div>
+          <div class="relative z-10 space-y-3">
+            <div class="flex items-center justify-between gap-2 text-xs font-mono">
+              <span class="px-2.5 py-1 rounded-full bg-violet-400/15 text-violet-300 border border-violet-400/30">AI / ML &bull; Full Stack</span>
+              <span class="text-slate-400">Aug 2023 – Dec 2023</span>
             </div>
-          </div>
-
-          <div class="col-lg-3 col-md-6 mt-5 mt-lg-0">
-            <div class="count-box">
-              <i class="bi bi-headset"></i>
-              <span data-purecounter-start="0" data-purecounter-end="5000" data-purecounter-duration="1" class="purecounter"></span>
-              <p>+ Lines Of Code</p>
-            </div>
-          </div>
-
-          <div class="col-lg-3 col-md-6 mt-5 mt-lg-0">
-            <div class="count-box">
-              <i class="bi bi-people"></i>
-              <span data-purecounter-start="0" data-purecounter-end="5" data-purecounter-duration="1" class="purecounter"></span>
-              <p>Projects</p>
-            </div>
-          </div>
-
-        </div>
-
-      </div>
-    </section><!-- End Counts Section -->
-
-    <!-- ======= Clients Section ======= 
-    <section id="clients" class="clients section-bg">
-      <div class="container" data-aos="zoom-in">
-
-        <div class="row">
-
-          <div class="col-lg-2 col-md-4 col-6 d-flex align-items-center justify-content-center">
-            <img src="assets/img/clients/client-1.png" class="img-fluid" alt="">
-          </div>
-
-          <div class="col-lg-2 col-md-4 col-6 d-flex align-items-center justify-content-center">
-            <img src="assets/img/clients/client-2.png" class="img-fluid" alt="">
-          </div>
-
-          <div class="col-lg-2 col-md-4 col-6 d-flex align-items-center justify-content-center">
-            <img src="assets/img/clients/client-3.png" class="img-fluid" alt="">
-          </div>
-
-          <div class="col-lg-2 col-md-4 col-6 d-flex align-items-center justify-content-center">
-            <img src="assets/img/clients/client-4.png" class="img-fluid" alt="">
-          </div>
-
-          <div class="col-lg-2 col-md-4 col-6 d-flex align-items-center justify-content-center">
-            <img src="assets/img/clients/client-5.png" class="img-fluid" alt="">
-          </div>
-
-          <div class="col-lg-2 col-md-4 col-6 d-flex align-items-center justify-content-center">
-            <img src="assets/img/clients/client-6.png" class="img-fluid" alt="">
-          </div>
-
-        </div>
-
-      </div>
-    </section> End Clients Section -->
-
-    <!-- ======= Services Section ======= -->
-    <!-- <section id="services" class="services">
-      <div class="container" data-aos="fade-up">
-
-        <div class="section-title">
-          <h2>Services</h2>
-          <h3>Check our <span>Services</span></h3>
-          <p>Ut possimus qui ut temporibus culpa velit eveniet modi omnis est adipisci expedita at voluptas atque vitae autem.</p>
-        </div>
-
-        <div class="row">
-          <div class="col-lg-4 col-md-6 d-flex align-items-stretch" data-aos="zoom-in" data-aos-delay="100">
-            <div class="icon-box">
-              <div class="icon"><i class="bx bxl-dribbble"></i></div>
-              <h4><a href="">Lorem Ipsum</a></h4>
-              <p>Voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi</p>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 d-flex align-items-stretch mt-4 mt-md-0" data-aos="zoom-in" data-aos-delay="200">
-            <div class="icon-box">
-              <div class="icon"><i class="bx bx-file"></i></div>
-              <h4><a href="">Sed ut perspiciatis</a></h4>
-              <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore</p>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 d-flex align-items-stretch mt-4 mt-lg-0" data-aos="zoom-in" data-aos-delay="300">
-            <div class="icon-box">
-              <div class="icon"><i class="bx bx-tachometer"></i></div>
-              <h4><a href="">Magni Dolores</a></h4>
-              <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia</p>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 d-flex align-items-stretch mt-4" data-aos="zoom-in" data-aos-delay="100">
-            <div class="icon-box">
-              <div class="icon"><i class="bx bx-world"></i></div>
-              <h4><a href="">Nemo Enim</a></h4>
-              <p>At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis</p>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 d-flex align-items-stretch mt-4" data-aos="zoom-in" data-aos-delay="200">
-            <div class="icon-box">
-              <div class="icon"><i class="bx bx-slideshow"></i></div>
-              <h4><a href="">Dele cardo</a></h4>
-              <p>Quis consequatur saepe eligendi voluptatem consequatur dolor consequuntur</p>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 d-flex align-items-stretch mt-4" data-aos="zoom-in" data-aos-delay="300">
-            <div class="icon-box">
-              <div class="icon"><i class="bx bx-arch"></i></div>
-              <h4><a href="">Divera don</a></h4>
-              <p>Modi nostrum vel laborum. Porro fugit error sit minus sapiente sit aspernatur</p>
-            </div>
-          </div>
-
-        </div>
-
-      </div> -->
-    </section><!-- End Services Section -->
-
-    <!-- ======= Testimonials Section ======= -->
-    <!--<section id="testimonials" class="testimonials">-->
-      <!--<div class="container" data-aos="zoom-in">
-
-        <div class="testimonials-slider swiper" data-aos="fade-up" data-aos-delay="100">
-          <div class="swiper-wrapper">
-
-            <div class="swiper-slide">
-              <div class="testimonial-item">
-                <img src="assets/img/testimonials/testimonials-1.jpg" class="testimonial-img" alt="">
-                <h3>Saul Goodman</h3>
-                <h4>Ceo &amp; Founder</h4>
-                <p>
-                  <i class="bx bxs-quote-alt-left quote-icon-left"></i>
-                  Proin iaculis purus consequat sem cure digni ssim donec porttitora entum suscipit rhoncus. Accusantium quam, ultricies eget id, aliquam eget nibh et. Maecen aliquam, risus at semper.
-                  <i class="bx bxs-quote-alt-right quote-icon-right"></i>
-                </p>
-              </div>
-            </div>--><!-- End testimonial item -->
-
-            <!--<div class="swiper-slide">
-              <div class="testimonial-item">
-                <img src="assets/img/testimonials/testimonials-2.jpg" class="testimonial-img" alt="">
-                <h3>Sara Wilsson</h3>
-                <h4>Designer</h4>
-                <p>
-                  <i class="bx bxs-quote-alt-left quote-icon-left"></i>
-                  Export tempor illum tamen malis malis eram quae irure esse labore quem cillum quid cillum eram malis quorum velit fore eram velit sunt aliqua noster fugiat irure amet legam anim culpa.
-                  <i class="bx bxs-quote-alt-right quote-icon-right"></i>
-                </p>
-              </div>
-            </div>--><!-- End testimonial item -->
-
-            <!--<div class="swiper-slide">
-              <div class="testimonial-item">
-                <img src="assets/img/testimonials/testimonials-3.jpg" class="testimonial-img" alt="">
-                <h3>Jena Karlis</h3>
-                <h4>Store Owner</h4>
-                <p>
-                  <i class="bx bxs-quote-alt-left quote-icon-left"></i>
-                  Enim nisi quem export duis labore cillum quae magna enim sint quorum nulla quem veniam duis minim tempor labore quem eram duis noster aute amet eram fore quis sint minim.
-                  <i class="bx bxs-quote-alt-right quote-icon-right"></i>
-                </p>
-              </div>
-            </div>--><!-- End testimonial item -->
-
-            <!--<div class="swiper-slide">
-              <div class="testimonial-item">
-                <img src="assets/img/testimonials/testimonials-4.jpg" class="testimonial-img" alt="">
-                <h3>Matt Brandon</h3>
-                <h4>Freelancer</h4>
-                <p>
-                  <i class="bx bxs-quote-alt-left quote-icon-left"></i>
-                  Fugiat enim eram quae cillum dolore dolor amet nulla culpa multos export minim fugiat minim velit minim dolor enim duis veniam ipsum anim magna sunt elit fore quem dolore labore illum veniam.
-                  <i class="bx bxs-quote-alt-right quote-icon-right"></i>
-                </p>
-              </div>
-            </div>--><!-- End testimonial item -->
-
-            <!--<div class="swiper-slide">
-              <div class="testimonial-item">
-                <img src="assets/img/testimonials/testimonials-5.jpg" class="testimonial-img" alt="">
-                <h3>John Larson</h3>
-                <h4>Entrepreneur</h4>
-                <p>
-                  <i class="bx bxs-quote-alt-left quote-icon-left"></i>
-                  Quis quorum aliqua sint quem legam fore sunt eram irure aliqua veniam tempor noster veniam enim culpa labore duis sunt culpa nulla illum cillum fugiat legam esse veniam culpa fore nisi cillum quid.
-                  <i class="bx bxs-quote-alt-right quote-icon-right"></i>
-                </p>
-              </div>
-            </div>--><!-- End testimonial item -->
-
-          <!--</div>
-          <div class="swiper-pagination"></div>
-        </div>
-
-      </div>-->
-    <!-- </section>End Testimonials Section -->
-
-    <!-- ======= Portfolio Section ======= -->
-    <!-- <section id="portfolio" class="portfolio">
-      <div class="container" data-aos="fade-up">
-
-        <div class="section-title">
-          <h2>Portfolio</h2>
-          <h3>Check our <span>Portfolio</span></h3>
-          <p>Ut possimus qui ut temporibus culpa velit eveniet modi omnis est adipisci expedita at voluptas atque vitae autem.</p>
-        </div>
-
-        <div class="row" data-aos="fade-up" data-aos-delay="100">
-          <div class="col-lg-12 d-flex justify-content-center">
-            <ul id="portfolio-flters">
-              <li data-filter="*" class="filter-active">All</li>
-              <li data-filter=".filter-app">App</li>
-              <li data-filter=".filter-card">Card</li>
-              <li data-filter=".filter-web">Web</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="row portfolio-container" data-aos="fade-up" data-aos-delay="200">
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-app">
-            <img src="assets/img/portfolio/portfolio-1.jpg" class="img-fluid" alt="">
-            <div class="portfolio-info">
-              <h4>App 1</h4>
-              <p>App</p>
-              <a href="assets/img/portfolio/portfolio-1.jpg" data-gallery="portfolioGallery" class="portfolio-lightbox preview-link" title="App 1"><i class="bx bx-plus"></i></a>
-              <a href="portfolio-details.html" class="details-link" title="More Details"><i class="bx bx-link"></i></a>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-web">
-            <img src="assets/img/portfolio/portfolio-2.jpg" class="img-fluid" alt="">
-            <div class="portfolio-info">
-              <h4>Web 3</h4>
-              <p>Web</p>
-              <a href="assets/img/portfolio/portfolio-2.jpg" data-gallery="portfolioGallery" class="portfolio-lightbox preview-link" title="Web 3"><i class="bx bx-plus"></i></a>
-              <a href="portfolio-details.html" class="details-link" title="More Details"><i class="bx bx-link"></i></a>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-app">
-            <img src="assets/img/portfolio/portfolio-3.jpg" class="img-fluid" alt="">
-            <div class="portfolio-info">
-              <h4>App 2</h4>
-              <p>App</p>
-              <a href="assets/img/portfolio/portfolio-3.jpg" data-gallery="portfolioGallery" class="portfolio-lightbox preview-link" title="App 2"><i class="bx bx-plus"></i></a>
-              <a href="portfolio-details.html" class="details-link" title="More Details"><i class="bx bx-link"></i></a>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-card">
-            <img src="assets/img/portfolio/portfolio-4.jpg" class="img-fluid" alt="">
-            <div class="portfolio-info">
-              <h4>Card 2</h4>
-              <p>Card</p>
-              <a href="assets/img/portfolio/portfolio-4.jpg" data-gallery="portfolioGallery" class="portfolio-lightbox preview-link" title="Card 2"><i class="bx bx-plus"></i></a>
-              <a href="portfolio-details.html" class="details-link" title="More Details"><i class="bx bx-link"></i></a>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-web">
-            <img src="assets/img/portfolio/portfolio-5.jpg" class="img-fluid" alt="">
-            <div class="portfolio-info">
-              <h4>Web 2</h4>
-              <p>Web</p>
-              <a href="assets/img/portfolio/portfolio-5.jpg" data-gallery="portfolioGallery" class="portfolio-lightbox preview-link" title="Web 2"><i class="bx bx-plus"></i></a>
-              <a href="portfolio-details.html" class="details-link" title="More Details"><i class="bx bx-link"></i></a>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-app">
-            <img src="assets/img/portfolio/portfolio-6.jpg" class="img-fluid" alt="">
-            <div class="portfolio-info">
-              <h4>App 3</h4>
-              <p>App</p>
-              <a href="assets/img/portfolio/portfolio-6.jpg" data-gallery="portfolioGallery" class="portfolio-lightbox preview-link" title="App 3"><i class="bx bx-plus"></i></a>
-              <a href="portfolio-details.html" class="details-link" title="More Details"><i class="bx bx-link"></i></a>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-card">
-            <img src="assets/img/portfolio/portfolio-7.jpg" class="img-fluid" alt="">
-            <div class="portfolio-info">
-              <h4>Card 1</h4>
-              <p>Card</p>
-              <a href="assets/img/portfolio/portfolio-7.jpg" data-gallery="portfolioGallery" class="portfolio-lightbox preview-link" title="Card 1"><i class="bx bx-plus"></i></a>
-              <a href="portfolio-details.html" class="details-link" title="More Details"><i class="bx bx-link"></i></a>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-card">
-            <img src="assets/img/portfolio/portfolio-8.jpg" class="img-fluid" alt="">
-            <div class="portfolio-info">
-              <h4>Card 3</h4>
-              <p>Card</p>
-              <a href="assets/img/portfolio/portfolio-8.jpg" data-gallery="portfolioGallery" class="portfolio-lightbox preview-link" title="Card 3"><i class="bx bx-plus"></i></a>
-              <a href="portfolio-details.html" class="details-link" title="More Details"><i class="bx bx-link"></i></a>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-web">
-            <img src="assets/img/portfolio/portfolio-9.jpg" class="img-fluid" alt="">
-            <div class="portfolio-info">
-              <h4>Web 3</h4>
-              <p>Web</p>
-              <a href="assets/img/portfolio/portfolio-9.jpg" data-gallery="portfolioGallery" class="portfolio-lightbox preview-link" title="Web 3"><i class="bx bx-plus"></i></a>
-              <a href="portfolio-details.html" class="details-link" title="More Details"><i class="bx bx-link"></i></a>
-            </div>
-          </div>
-
-        </div>
-
-      </div>
-    </section>End Portfolio Section -->
-
-    <!-- ======= Team Section ======= -->
-    <!-- <section id="team" class="team section-bg">
-      <div class="container" data-aos="fade-up">
-
-        <div class="section-title">
-          <h2>Team</h2>
-          <h3>Our Hardworking <span>Team</span></h3>
-          <p>Ut possimus qui ut temporibus culpa velit eveniet modi omnis est adipisci expedita at voluptas atque vitae autem.</p>
-        </div>
-
-        <div class="row">
-
-          <div class="col-lg-3 col-md-6 d-flex align-items-stretch" data-aos="fade-up" data-aos-delay="100">
-            <div class="member">
-              <div class="member-img">
-                <img src="assets/img/team/team-1.jpg" class="img-fluid" alt="">
-                <div class="social">
-                  <a href=""><i class="bi bi-twitter"></i></a>
-                  <a href=""><i class="bi bi-facebook"></i></a>
-                  <a href=""><i class="bi bi-instagram"></i></a>
-                  <a href=""><i class="bi bi-linkedin"></i></a>
-                </div>
-              </div>
-              <div class="member-info">
-                <h4>Walter White</h4>
-                <span>Chief Executive Officer</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-3 col-md-6 d-flex align-items-stretch" data-aos="fade-up" data-aos-delay="200">
-            <div class="member">
-              <div class="member-img">
-                <img src="assets/img/team/team-2.jpg" class="img-fluid" alt="">
-                <div class="social">
-                  <a href=""><i class="bi bi-twitter"></i></a>
-                  <a href=""><i class="bi bi-facebook"></i></a>
-                  <a href=""><i class="bi bi-instagram"></i></a>
-                  <a href=""><i class="bi bi-linkedin"></i></a>
-                </div>
-              </div>
-              <div class="member-info">
-                <h4>Sarah Jhonson</h4>
-                <span>Product Manager</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-3 col-md-6 d-flex align-items-stretch" data-aos="fade-up" data-aos-delay="300">
-            <div class="member">
-              <div class="member-img">
-                <img src="assets/img/team/team-3.jpg" class="img-fluid" alt="">
-                <div class="social">
-                  <a href=""><i class="bi bi-twitter"></i></a>
-                  <a href=""><i class="bi bi-facebook"></i></a>
-                  <a href=""><i class="bi bi-instagram"></i></a>
-                  <a href=""><i class="bi bi-linkedin"></i></a>
-                </div>
-              </div>
-              <div class="member-info">
-                <h4>William Anderson</h4>
-                <span>CTO</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-3 col-md-6 d-flex align-items-stretch" data-aos="fade-up" data-aos-delay="400">
-            <div class="member">
-              <div class="member-img">
-                <img src="assets/img/team/team-4.jpg" class="img-fluid" alt="">
-                <div class="social">
-                  <a href=""><i class="bi bi-twitter"></i></a>
-                  <a href=""><i class="bi bi-facebook"></i></a>
-                  <a href=""><i class="bi bi-instagram"></i></a>
-                  <a href=""><i class="bi bi-linkedin"></i></a>
-                </div>
-              </div>
-              <div class="member-info">
-                <h4>Amanda Jepson</h4>
-                <span>Accountant</span>
-              </div>
-            </div>
-          </div>
-
-        </div>
-
-      </div>
-    </section>End Team Section -->
-
-    
-    <!-- ======= Contact Section ======= -->
-    <section id="contact" class="contact">
-      <div class="container" data-aos="fade-up">
-
-        <div class="section-title">
-          <h2>Contact</h2>
-          <h3><span>Contact Me</span></h3>
-          <p>I am available on all of these ;-)</p>
-        </div>
-
-        <div class="row" data-aos="fade-up" data-aos-delay="100">
-          <div class="col-lg-6">
-            <div class="info-box mb-4">
-              <i class="bx bx-map"></i>
-              <h3>My Address</h3>
-              <p>Mathura, Uttar Pradesh, India - 281001</p>
-            </div>
-          </div>
-
-          <div class="col-lg-3 col-md-6">
-            <div class="info-box  mb-4">
-              <i class="bx bx-envelope"></i>
-              <h3>Email Me</h3>
-              <p>anikateag7316@gmail.com</p>
-            </div>
-          </div>
-
-          <div class="col-lg-3 col-md-6">
-            <div class="info-box  mb-4">
-              <i class="bx bx-phone-call"></i>
-              <h3>Call Me</h3>
-              <p>+91 9358817798</p>
-            </div>
-          </div>
-
-        </div>
-
-        <div class="row" data-aos="fade-up" data-aos-delay="100">
-
-          <div class="col-lg-6 ">
-            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d113274.8176600339!2d77.54062291839332!3d27.4743007622998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x397371163d4d5205%3A0x4273a09defe10ea5!2sMathura%2C%20Uttar%20Pradesh!5e0!3m2!1sen!2sin!4v1656843157301!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-          </div>
-
-          <div class="col-lg-6">
-            <form action="" method="post" role="form" class="php-email-form">
-              <div class="row">
-                <div class="col form-group">
-                  <input type="text" name="name" class="form-control" id="name" placeholder="Your Name" required>
-                </div>
-                <div class="col form-group">
-                  <input type="email" class="form-control" name="email" id="email" placeholder="Your Email" required>
-                </div>
-              </div>
-              <div class="form-group">
-                <input type="text" class="form-control" name="subject" id="subject" placeholder="Subject" required>
-              </div>
-              <div class="form-group">
-                <textarea class="form-control" name="message" rows="5" id="message"placeholder="Message" required></textarea>
-              </div>
-              <div class="my-3">
-                <div class="loading">Loading</div>
-                <div class="error-message"></div>
-                <div class="sent-message">Your message has been sent. Thank you!</div>
-              </div>
-              <div class="text-center"><button type="submit">Send Message</button></div>
-            </form>
-          </div>
-
-        </div>
-
-      </div>
-    </section><!-- End Contact Section -->
-
-  </main><!-- End #main -->
-
-  <!-- ======= Footer ======= -->
-  <footer id="footer">
-
-    <!-- <div class="footer-newsletter">
-      <div class="container">
-        <div class="row justify-content-center">
-          <div class="col-lg-6">
-            <h4>Join Our Newsletter</h4>
-            <p>Tamen quem nulla quae legam multos aute sint culpa legam noster magna</p>
-            <form action="" method="post">
-              <input type="email" name="email"><input type="submit" value="Subscribe">
-            </form>
-          </div>
-        </div>
-      </div>
-    </div> -->
-
-    <div class="footer-top">
-      <div class="container">
-        <div class="row">
-
-          <div class="col-lg-3 col-md-6 footer-contact">
-            <h3>Anikate Agrawal<span>.</span></h3>
-            <p>
-              Mathura, UP 281001<br>
-              India <br><br>
-              <strong>Phone:</strong> +91 9358817798<br>
-              <strong>Email:</strong> anikateag7316@gmail.com<br>
+            <h3 class="font-display text-2xl font-bold text-white">Health Care System</h3>
+            <p class="text-xs font-mono text-violet-300">Data Scientist &amp; Full Stack Developer &bull; Team Size: 4</p>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Intelligent disease prediction system powered by Decision Tree ML models using user-reported symptoms, seamlessly paired with an integrated doctor appointment booking portal.
             </p>
-          </div>
-
-          <div class="col-lg-3 col-md-6 footer-links">
-            <h4>Useful Links</h4>
-            <ul>
-              <li><i class="bx bx-chevron-right"></i> <a href="#hero">Home</a></li>
-              <li><i class="bx bx-chevron-right"></i> <a href="#about">Education</a></li>
-              <li><i class="bx bx-chevron-right"></i> <a href="#skills">Skills</a></li>
-              <li><i class="bx bx-chevron-right"></i> <a href="#contact">Contact</a></li>
-              <!-- <li><i class="bx bx-chevron-right"></i> <a href="#">Privacy policy</a></li> -->
-            </ul>
-          </div>
-
-          <div class="col-lg-3 col-md-6 footer-links">
-            <h4>My Repositories</h4>
-            <ul>
-              <li><i class="bx bx-chevron-right"></i> <a href="https://github.com/anikateagrawal/C-basic-programs">C</a></li>
-              <li><i class="bx bx-chevron-right"></i> <a href="https://github.com/anikateagrawal/WebBootcamp1.0-main">Web Development</a></li>
-              <li><i class="bx bx-chevron-right"></i> <a href="https://github.com/anikateagrawal/python">Python</a></li>
-              <li><i class="bx bx-chevron-right"></i> <a href="https://github.com/anikateagrawal/Java-Programs">Java</a></li>
-              <li><i class="bx bx-chevron-right"></i> <a href="https://github.com/anikateagrawal/Data-Structure-and-Algorithms">Data Structure & ALgorithms</a></li>
-            </ul>
-          </div>
-
-          <div class="col-lg-3 col-md-6 footer-links">
-            <h4>My Social Networks</h4>
-            <!-- <p>Cras </p> -->
-            <div class="social-links mt-3">
-              <a href="https://twitter.com/AnikateAgrawal" class="twitter"><i class="bx bxl-twitter"></i></a>
-              <a href="https://www.facebook.com/anikate.agrawal.9" class="facebook"><i class="bx bxl-facebook"></i></a>
-              <a href="https://www.instagram.com/anikateagrawal/" class="instagram"><i class="bx bxl-instagram"></i></a>
-              <!-- <a href="#" class="google-plus"><i class="bx bxl-skype"></i></a> -->
-              <a href="https://www.linkedin.com/in/anikate-agrawal-8a03401bb/" class="linkedin"><i class="bx bxl-linkedin"></i></a>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-slate-200">Python</span>
+              <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-slate-200">Sklearn</span>
+              <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-slate-200">Flask</span>
+              <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-slate-200">React</span>
+              <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-slate-200">Node.js</span>
+              <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-slate-200">Express</span>
+              <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-slate-200">MongoDB</span>
+              <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-slate-200">EJS</span>
             </div>
           </div>
+          <div class="relative z-10 pt-2">
+            <a href="https://health-care-3q5v.onrender.com/" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold text-white bg-white/10 hover:bg-violet-500/30 border border-white/20 transition">
+              Launch Live App
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10"/></svg>
+            </a>
+          </div>
+        </article>
 
+        <!-- Project 3 -->
+        <article data-category="fullstack" class="project-card glass-panel tilt-card rounded-3xl p-6 flex flex-col justify-between gap-5">
+          <div class="tilt-glare"></div>
+          <div class="relative z-10 space-y-3">
+            <div class="flex items-center justify-between gap-2 text-xs font-mono">
+              <span class="px-2.5 py-1 rounded-full bg-sky-400/15 text-sky-300 border border-sky-400/30">MERN / Full Stack</span>
+              <span class="text-slate-400">Apr 2023 – Aug 2023</span>
+            </div>
+            <h3 class="font-display text-2xl font-bold text-white">Social Media Platform</h3>
+            <p class="text-xs font-mono text-sky-300">Full Stack Developer &bull; Individual Project</p>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Full-featured social networking application enabling users to create accounts, upload photo posts, interact via likes and comments, and follow other profiles.
+            </p>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-slate-200">React</span>
+              <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-slate-200">Express</span>
+              <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-slate-200">MySQL</span>
+            </div>
+          </div>
+          <div class="relative z-10 pt-2">
+            <a href="https://github.com/anikateagrawal/Social-Media" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold text-white bg-white/10 hover:bg-sky-500/30 border border-white/20 transition">
+              View GitHub Repo
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- Project 4 -->
+        <article data-category="fullstack" class="project-card glass-panel tilt-card rounded-3xl p-6 flex flex-col justify-between gap-5">
+          <div class="tilt-glare"></div>
+          <div class="relative z-10 space-y-3">
+            <div class="flex items-center justify-between gap-2 text-xs font-mono">
+              <span class="px-2.5 py-1 rounded-full bg-emerald-400/15 text-emerald-300 border border-emerald-400/30">Full Stack &bull; Publishing</span>
+              <span class="text-slate-400">Mar 2023 – Apr 2023</span>
+            </div>
+            <h3 class="font-display text-2xl font-bold text-white">Daily Journal</h3>
+            <p class="text-xs font-mono text-emerald-300">Full Stack Developer &bull; Team Size: 2</p>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Modern content publishing web application empowering users to write, organize, and publish articles, journals, research papers, and community posts.
+            </p>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-slate-200">EJS</span>
+              <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-slate-200">Bootstrap</span>
+              <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-slate-200">Node.js</span>
+              <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-slate-200">Express</span>
+              <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-slate-200">MongoDB</span>
+              <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-slate-200">Firebase</span>
+            </div>
+          </div>
+          <div class="relative z-10 pt-2">
+            <a href="https://daily-journal-ofpt.onrender.com/journal" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold text-white bg-white/10 hover:bg-emerald-500/30 border border-white/20 transition">
+              Launch Live App
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10"/></svg>
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== 5. COMPETITIVE PROGRAMMING & ACHIEVEMENTS ARENA ==================== -->
+    <section id="achievements" class="space-y-8 reveal">
+      <div>
+        <p class="font-mono text-xs uppercase tracking-widest text-amber-400">04 // CODING ARENA</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-1">Competitive Programming &amp; Achievements</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <a href="https://leetcode.com/Anikate_Agrawal/" target="_blank" rel="noopener noreferrer" class="glass-panel tilt-card rounded-2xl p-5 block group">
+          <div class="tilt-glare"></div>
+          <div class="relative z-10 flex items-center justify-between">
+            <span class="font-display font-bold text-white group-hover:text-amber-300 transition">LeetCode</span>
+            <span class="font-mono text-xs px-2.5 py-0.5 rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/30">Knight</span>
+          </div>
+          <p class="relative z-10 font-mono text-3xl font-bold text-amber-300 mt-3">1854</p>
+          <p class="relative z-10 text-xs text-slate-400 mt-1">Contest Rating &bull; View Profile ↗</p>
+        </a>
+
+        <a href="https://www.codechef.com/users/anikateagrawal" target="_blank" rel="noopener noreferrer" class="glass-panel tilt-card rounded-2xl p-5 block group">
+          <div class="tilt-glare"></div>
+          <div class="relative z-10 flex items-center justify-between">
+            <span class="font-display font-bold text-white group-hover:text-violet-300 transition">CodeChef</span>
+            <span class="font-mono text-xs px-2.5 py-0.5 rounded-full bg-violet-400/15 text-violet-300 border border-violet-400/30">4 Stars (Div 2)</span>
+          </div>
+          <p class="relative z-10 font-mono text-3xl font-bold text-violet-300 mt-3">1805</p>
+          <p class="relative z-10 text-xs text-slate-400 mt-1">Max Rating &bull; View Profile ↗</p>
+        </a>
+
+        <a href="https://codeforces.com/profile/anikateagrawal" target="_blank" rel="noopener noreferrer" class="glass-panel tilt-card rounded-2xl p-5 block group">
+          <div class="tilt-glare"></div>
+          <div class="relative z-10 flex items-center justify-between">
+            <span class="font-display font-bold text-white group-hover:text-cyan-300 transition">CodeForces</span>
+            <span class="font-mono text-xs px-2.5 py-0.5 rounded-full bg-cyan-400/15 text-cyan-300 border border-cyan-400/30">Specialist</span>
+          </div>
+          <p class="relative z-10 font-mono text-3xl font-bold text-cyan-300 mt-3">1577</p>
+          <p class="relative z-10 text-xs text-slate-400 mt-1">Max Rating &bull; View Profile ↗</p>
+        </a>
+
+        <a href="https://tryhackme.com/p/Anikate" target="_blank" rel="noopener noreferrer" class="glass-panel tilt-card rounded-2xl p-5 block group">
+          <div class="tilt-glare"></div>
+          <div class="relative z-10 flex items-center justify-between">
+            <span class="font-display font-bold text-white group-hover:text-rose-300 transition">TryHackMe</span>
+            <span class="font-mono text-xs px-2.5 py-0.5 rounded-full bg-rose-400/15 text-rose-300 border border-rose-400/30">Mage</span>
+          </div>
+          <p class="relative z-10 font-mono text-3xl font-bold text-rose-300 mt-3">Top 5%</p>
+          <p class="relative z-10 text-xs text-slate-400 mt-1">Global Cybersecurity Rank &bull; View Profile ↗</p>
+        </a>
+
+        <a href="https://www.hackerrank.com/anikate_agrawal1" target="_blank" rel="noopener noreferrer" class="glass-panel tilt-card rounded-2xl p-5 block group">
+          <div class="tilt-glare"></div>
+          <div class="relative z-10 flex items-center justify-between">
+            <span class="font-display font-bold text-white group-hover:text-emerald-300 transition">HackerRank</span>
+            <span class="font-mono text-xs px-2.5 py-0.5 rounded-full bg-emerald-400/15 text-emerald-300 border border-emerald-400/30">Certified</span>
+          </div>
+          <p class="relative z-10 font-mono text-3xl font-bold text-emerald-300 mt-3">GOLD</p>
+          <p class="relative z-10 text-xs text-slate-400 mt-1">Gold Badges &amp; Certifications &bull; View Profile ↗</p>
+        </a>
+
+        <a href="https://github.com/anikateagrawal" target="_blank" rel="noopener noreferrer" class="glass-panel tilt-card rounded-2xl p-5 block group">
+          <div class="tilt-glare"></div>
+          <div class="relative z-10 flex items-center justify-between">
+            <span class="font-display font-bold text-white group-hover:text-sky-300 transition">GitHub</span>
+            <span class="font-mono text-xs px-2.5 py-0.5 rounded-full bg-sky-400/15 text-sky-300 border border-sky-400/30">Open Source</span>
+          </div>
+          <p class="relative z-10 font-mono text-3xl font-bold text-sky-300 mt-3">2,200+</p>
+          <p class="relative z-10 text-xs text-slate-400 mt-1">Contributions &bull; View Profile ↗</p>
+        </a>
+      </div>
+
+      <!-- Certifications Glass Ribbon -->
+      <div class="glass-panel rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <p class="font-mono text-[11px] uppercase tracking-widest text-cyan-300">Infosys Springboard Certifications</p>
+          <p class="text-sm text-slate-200 mt-1">Verified credentials across core engineering and agile delivery.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <span class="glass-chip rounded-full px-3 py-1 text-xs font-mono text-white">Java</span>
+          <span class="glass-chip rounded-full px-3 py-1 text-xs font-mono text-white">Python</span>
+          <span class="glass-chip rounded-full px-3 py-1 text-xs font-mono text-white">DSA</span>
+          <span class="glass-chip rounded-full px-3 py-1 text-xs font-mono text-white">HTML</span>
+          <span class="glass-chip rounded-full px-3 py-1 text-xs font-mono text-white">CSS</span>
+          <span class="glass-chip rounded-full px-3 py-1 text-xs font-mono text-white">Time Management</span>
+          <span class="glass-chip rounded-full px-3 py-1 text-xs font-mono text-white">Agile</span>
         </div>
       </div>
-    </div>
+    </section>
 
-    <div class="container py-4">
-      <div class="copyright">
-        &copy; Copyright <strong><span>Anikate Agrawal</span></strong>. All Rights Reserved
+    <!-- ==================== 6. TECHNICAL SKILLS & TOOLKIT ==================== -->
+    <section id="skills" class="space-y-8 reveal">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-widest text-sky-400">05 // SKILLS &amp; TOOLKIT</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-1">Technical Skills &amp; Toolkit</h2>
+        </div>
+
+        <!-- Skill Category Filter Tabs -->
+        <div class="glass-pill rounded-2xl sm:rounded-full p-1 inline-flex flex-wrap gap-1 self-start">
+          <button type="button" data-skill-cat="all" class="skill-tab px-3.5 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer bg-white/15 text-white border border-white/25">All</button>
+          <button type="button" data-skill-cat="languages" class="skill-tab px-3.5 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer text-slate-300 hover:text-white border border-transparent">Languages &amp; Core</button>
+          <button type="button" data-skill-cat="fullstack" class="skill-tab px-3.5 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer text-slate-300 hover:text-white border border-transparent">Full-Stack</button>
+          <button type="button" data-skill-cat="ai" class="skill-tab px-3.5 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer text-slate-300 hover:text-white border border-transparent">AI &amp; Security</button>
+          <button type="button" data-skill-cat="devops" class="skill-tab px-3.5 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer text-slate-300 hover:text-white border border-transparent">DevOps &amp; Testing</button>
+          <button type="button" data-skill-cat="tools" class="skill-tab px-3.5 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer text-slate-300 hover:text-white border border-transparent">Tools &amp; Soft Skills</button>
+        </div>
       </div>
-      <div class="credits">
-        <!-- All the links in the footer should remain intact. -->
-        <!-- You can delete the links only if you purchased the pro version. -->
-        <!-- Licensing information: https://bootstrapmade.com/license/ -->
-        <!-- Purchase the pro version with working PHP/AJAX contact form: https://bootstrapmade.com/bizland-bootstrap-business-template/ -->
-        Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a>
+
+      <div id="skills-matrix" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Populated dynamically by JS -->
       </div>
-    </div>
-  </footer><!-- End Footer -->
+    </section>
 
-  <div id="preloader"></div>
-  <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+    <!-- ==================== 7. EDUCATION ==================== -->
+    <section id="education" class="space-y-8 reveal">
+      <div>
+        <p class="font-mono text-xs uppercase tracking-widest text-emerald-400">06 // EDUCATION</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-1">Education</h2>
+      </div>
 
-  <script type="module" src="./assets/js/firebase.js"></script>
-  <!-- Vendor JS Files -->
-  <script src="assets/vendor/purecounter/purecounter.js"></script>
-  <script src="assets/vendor/aos/aos.js"></script>
-  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
-  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
-  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
-  <script src="assets/vendor/waypoints/noframework.waypoints.js"></script>
-  <script src="assets/vendor/php-email-form/validate.js" type="module"></script>
-  
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="glass-panel tilt-card rounded-3xl p-6 flex flex-col justify-between">
+          <div class="tilt-glare"></div>
+          <div class="relative z-10">
+            <span class="font-mono text-xs text-cyan-300">2020 – 2024</span>
+            <h3 class="font-display text-lg font-bold text-white mt-2">B.Tech in Computer Science &amp; Engineering</h3>
+            <p class="text-sm text-slate-300 mt-1">GLA University, Mathura</p>
+          </div>
+          <div class="relative z-10 mt-5 pt-4 border-t border-white/10 flex items-center justify-between">
+            <span class="text-xs text-slate-400">Performance</span>
+            <span class="font-mono text-lg font-bold text-cyan-300">9.4 CPI</span>
+          </div>
+        </div>
 
-  <!-- Template Main JS File -->
-  <script src="assets/js/main.js"></script>
+        <div class="glass-panel tilt-card rounded-3xl p-6 flex flex-col justify-between">
+          <div class="tilt-glare"></div>
+          <div class="relative z-10">
+            <span class="font-mono text-xs text-violet-300">2019 – 2020</span>
+            <h3 class="font-display text-lg font-bold text-white mt-2">Intermediate (ISC Board)</h3>
+            <p class="text-sm text-slate-300 mt-1">Sacred Heart Convent School, Mathura</p>
+          </div>
+          <div class="relative z-10 mt-5 pt-4 border-t border-white/10 flex items-center justify-between">
+            <span class="text-xs text-slate-400">Score</span>
+            <span class="font-mono text-lg font-bold text-violet-300">95%</span>
+          </div>
+        </div>
 
+        <div class="glass-panel tilt-card rounded-3xl p-6 flex flex-col justify-between">
+          <div class="tilt-glare"></div>
+          <div class="relative z-10">
+            <span class="font-mono text-xs text-emerald-300">2017 – 2018</span>
+            <h3 class="font-display text-lg font-bold text-white mt-2">High School (ICSE Board)</h3>
+            <p class="text-sm text-slate-300 mt-1">Sacred Heart Convent School, Mathura</p>
+          </div>
+          <div class="relative z-10 mt-5 pt-4 border-t border-white/10 flex items-center justify-between">
+            <span class="text-xs text-slate-400">Score</span>
+            <span class="font-mono text-lg font-bold text-emerald-300">96.5%</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 8. CONTACT FOOTER ==================== -->
+    <footer id="contact" class="reveal pt-4">
+      <div class="glass-panel rounded-3xl p-7 sm:p-10 text-center space-y-6">
+        <div class="space-y-2 max-w-xl mx-auto">
+          <p class="font-mono text-xs uppercase tracking-widest text-cyan-300">Let's Connect</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">Ready to Collaborate or Mentor?</h2>
+          <p class="text-sm text-slate-300">
+            Open to Software Engineering, LLM/AI Development, Technical Training leadership, and impactful EdTech collaborations.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <a href="mailto:anikateag7316@gmail.com"
+            class="rounded-2xl px-6 py-3 text-sm font-semibold text-slate-950 bg-gradient-to-r from-cyan-300 via-sky-300 to-emerald-300 hover:brightness-110 transition shadow-lg shadow-cyan-500/20">
+            Email Anikate
+          </a>
+          <button onclick="downloadVectorResumePDF()" type="button"
+            class="glass-chip rounded-2xl px-5 py-3 text-sm font-medium text-cyan-200 inline-flex items-center gap-2 cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"/>
+            </svg>
+            Download Resume (PDF)
+          </button>
+          <button onclick="copyToClipboard('anikateag7316@gmail.com', 'Email')" type="button"
+            class="glass-chip rounded-2xl px-5 py-3 text-sm font-medium text-white cursor-pointer">
+            Copy Email
+          </button>
+          <a href="tel:+919358817798"
+            class="glass-chip rounded-2xl px-5 py-3 text-sm font-medium text-emerald-300">
+            Call +91 9358817798
+          </a>
+        </div>
+
+        <div class="pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+          <p>&copy; 2026 Anikate Agrawal &bull; Mathura, 281001, India</p>
+          <div class="flex flex-wrap justify-center gap-4">
+            <a href="https://github.com/anikateagrawal" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">GitHub</a>
+            <a href="https://leetcode.com/Anikate_Agrawal/" target="_blank" rel="noopener noreferrer" class="hover:text-amber-300 transition">LeetCode</a>
+            <a href="https://www.codechef.com/users/anikateagrawal" target="_blank" rel="noopener noreferrer" class="hover:text-violet-300 transition">CodeChef</a>
+            <a href="https://codeforces.com/profile/anikateagrawal" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-300 transition">CodeForces</a>
+            <a href="https://www.hackerrank.com/anikate_agrawal1" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-300 transition">HackerRank</a>
+            <a href="https://tryhackme.com/p/Anikate" target="_blank" rel="noopener noreferrer" class="hover:text-rose-300 transition">TryHackMe</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ==================== INTERACTIVE JAVASCRIPT & THREE.JS ==================== -->
+  <script>
+    /* ============================================================
+       0. CRISP VECTOR PDF RESUME GENERATOR (jsPDF - ZERO BLUR)
+       ============================================================ */
+    function downloadVectorResumePDF() {
+      if (!window.jspdf || !window.jspdf.jsPDF) {
+        showToast('PDF library is still loading. Please try again in a moment.');
+        return;
+      }
+
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({
+        orientation: 'portrait',
+        unit: 'mm',
+        format: 'a4',
+        compress: true,
+      });
+
+      const pageWidth = doc.internal.pageSize.getWidth();
+      const pageHeight = doc.internal.pageSize.getHeight();
+      const marginX = 14;
+      const marginTop = 14;
+      const marginBottom = 15;
+      const contentWidth = pageWidth - marginX * 2;
+      let y = marginTop;
+
+      // Color Palette (Clean High-Contrast Executive Print Theme)
+      const colors = {
+        navy: [15, 23, 42],
+        accent: [2, 132, 199],
+        darkText: [30, 41, 59],
+        mutedText: [71, 85, 105],
+        divider: [203, 213, 225],
+        chipBg: [241, 245, 249],
+      };
+
+      function ensureSpace(neededHeight) {
+        if (y + neededHeight > pageHeight - marginBottom) {
+          doc.addPage();
+          y = marginTop;
+        }
+      }
+
+      function addSectionHeading(title) {
+        ensureSpace(12);
+        y += 3.5;
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(10.5);
+        doc.setTextColor(...colors.accent);
+        doc.text(title.toUpperCase(), marginX, y);
+
+        y += 1.8;
+        doc.setDrawColor(...colors.divider);
+        doc.setLineWidth(0.35);
+        doc.line(marginX, y, pageWidth - marginX, y);
+        y += 4.5;
+      }
+
+      function addBullet(text, indent = 3.5) {
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(9.2);
+        doc.setTextColor(...colors.darkText);
+
+        const maxTextWidth = contentWidth - indent - 2;
+        const lines = doc.splitTextToSize(text, maxTextWidth);
+        const blockHeight = lines.length * 4.1 + 1.2;
+        ensureSpace(blockHeight);
+
+        // Vector bullet dot
+        doc.setFillColor(...colors.accent);
+        doc.circle(marginX + 1.2, y - 1.1, 0.65, 'F');
+
+        doc.text(lines, marginX + indent, y);
+        y += blockHeight;
+      }
+
+      function addEntryHeader(role, org, dateRange, subline = '') {
+        ensureSpace(subline ? 13 : 9.5);
+
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(10.2);
+        doc.setTextColor(...colors.navy);
+        doc.text(role, marginX, y);
+
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(9);
+        doc.setTextColor(...colors.accent);
+        doc.text(dateRange, pageWidth - marginX, y, { align: 'right' });
+
+        y += 4.2;
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(9.2);
+        doc.setTextColor(...colors.mutedText);
+        doc.text(org, marginX, y);
+
+        if (subline) {
+          doc.setFont('helvetica', 'italic');
+          doc.setFontSize(8.6);
+          doc.text(subline, pageWidth - marginX, y, { align: 'right' });
+        }
+        y += 4.6;
+      }
+
+      // -------------------- HEADER BLOCK --------------------
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(21);
+      doc.setTextColor(...colors.navy);
+      doc.text('ANIKATE AGRAWAL', marginX, y);
+      y += 5.5;
+
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(10);
+      doc.setTextColor(...colors.accent);
+      doc.text('Teaching Associate (T&D)  |  Java & LLM Developer  |  Full-Stack & Cloud Ops', marginX, y);
+      y += 4.8;
+
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(9);
+      doc.setTextColor(...colors.mutedText);
+      doc.text('Mathura, 281001, India   |   +91 9358817798   |   anikateag7316@gmail.com', marginX, y);
+      y += 4.6;
+
+      // Clickable Vector Profile Links Row
+      const profileLinks = [
+        { label: 'GitHub', url: 'https://github.com/anikateagrawal' },
+        { label: 'LinkedIn', url: 'https://www.linkedin.com/in/anikate-agrawal' },
+        { label: 'LeetCode', url: 'https://leetcode.com/Anikate_Agrawal/' },
+        { label: 'CodeChef', url: 'https://www.codechef.com/users/anikateagrawal' },
+        { label: 'CodeForces', url: 'https://codeforces.com/profile/anikateagrawal' },
+        { label: 'HackerRank', url: 'https://www.hackerrank.com/anikate_agrawal1' },
+        { label: 'TryHackMe', url: 'https://tryhackme.com/p/Anikate' },
+      ];
+
+      let linkX = marginX;
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(8.5);
+      profileLinks.forEach((item, index) => {
+        doc.setTextColor(...colors.accent);
+        doc.textWithLink(item.label, linkX, y, { url: item.url });
+        linkX += doc.getTextWidth(item.label);
+        if (index < profileLinks.length - 1) {
+          doc.setTextColor(...colors.mutedText);
+          const sep = '  •  ';
+          doc.text(sep, linkX, y);
+          linkX += doc.getTextWidth(sep);
+        }
+      });
+
+      y += 3;
+      doc.setDrawColor(...colors.navy);
+      doc.setLineWidth(0.6);
+      doc.line(marginX, y, pageWidth - marginX, y);
+      y += 4.5;
+
+      // -------------------- SUMMARY --------------------
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(9.2);
+      doc.setTextColor(...colors.darkText);
+      const summaryText =
+        'Software Engineer, LLM Trainer, and Technical Educator bridging Full-Stack Engineering, LLM RLHF/SFT Training (Apple & Meta), Cloud Operations (Zscaler), and Competitive Programming with large-scale placement mentorship—having trained 2,400+ students and driven 1,286+ placement outcomes.';
+      const summaryLines = doc.splitTextToSize(summaryText, contentWidth);
+      doc.text(summaryLines, marginX, y);
+      y += summaryLines.length * 4.1 + 1;
+
+      // -------------------- KEY OUTCOMES & PLACEMENT IMPACT --------------------
+      addSectionHeading('Key Outcomes & Placement Impact');
+      addBullet('Batch 2026 Immersion Training Outcomes (724+ Placements): 312 in Capgemini, 242 in Cognizant, and 170 in Accenture across a 2,400+ student cohort.');
+      addBullet('Batch 2027 Placement Outcomes (562+ Placements): 257 in Cognizant, 167 in Infosys, and 138 in Capgemini through structured DSA & technical mentorship.');
+      addBullet('EdTech Platform Scale: Built Beginner Coders Paradise, achieving 1,00,000+ (1 Lakh+) user engagements across Resume Builder, DSA Visualizer, and Company Prep.');
+      addBullet('Cohort Leadership: Led 360 students as DSA Champions Cluster Owner, trained 300+ students in Infinity Champions (ICP) for HackWithInfy, and launched CCTP for 300 students.');
+
+      // -------------------- PROFESSIONAL EXPERIENCE --------------------
+      addSectionHeading('Professional Experience');
+
+      addEntryHeader(
+        'Teaching Associate (T&D)',
+        'GLA University, Mathura',
+        'June 2025 – Present',
+        'Java • DSA & CP • Data Analysis • Student Management'
+      );
+      addBullet('DSA Champions Cluster Owner of 360 students in 2nd Year tracking LDP, assessment performance, and continuous coding progress.');
+      addBullet('Executed Immersion Training Program (2025) for 2,400+ students (Batch 2026) and mentored Batch 2027, driving 1,286+ combined enterprise offers.');
+      addBullet('Engineered training platform Beginner Coders Paradise featuring Resume Builder, Communication Activities, DSA Visualizer, Company Specific Prep, and MCQs.');
+      addBullet('Served as DSA & Competitive Coding Trainer in Infinity Champions Program (ICP) for 300+ students (HackWithInfy) and launched Campus to Corporate (CCTP) for 300 6th-sem students.');
+      addBullet('Analyzed Immersion Test performance data for 2,400+ students into visual insights, built a live LeetCode Leaderboard system, and authored/tested coding assessments on SDC AI.');
+
+      y += 1.5;
+      addEntryHeader(
+        'Java Developer (LLM Trainer)',
+        'Turing Enterprises Inc.',
+        'September 2024 – April 2025',
+        'Java • LLM (RLHF & SFT) • Prompt Engineering'
+      );
+      addBullet('Executed Reinforcement Learning from Human Feedback (RLHF) and Supervised Fine-Tuning (SFT) workflows on flagship Apple and Meta LLM initiatives.');
+
+      y += 1.5;
+      addEntryHeader(
+        'Cloud Ops Intern',
+        'Zscaler Softech India Private Limited',
+        'February 2024 – August 2024',
+        'Python Automation • Nagios • Jira • PagerDuty'
+      );
+      addBullet('Developed Python automation scripts to extract web telemetry and integrate data into cloud security operational workflows, plus custom Nagios host/instance monitoring scripts.');
+
+      y += 1.5;
+      addEntryHeader(
+        'Coding Question Bank Intern & Freelance Technical Tutor',
+        'Infosys Springboard (Jan 2023 – May 2023)  |  Tutor.com – Trivium Eduservices',
+        '2023 – 2024',
+        'Java • Python • DSA • 1-on-1 Mentorship'
+      );
+      addBullet('Authored algorithmic coding problems and test suites for online evaluations on Infosys Springboard; delivered 1-on-1 computer science tutoring on Tutor.com.');
+
+      // -------------------- FEATURED PROJECTS --------------------
+      addSectionHeading('Featured Projects');
+
+      const pdfProjects = [
+        {
+          name: 'Beginner Coders Paradise',
+          meta: 'Full Stack Developer • Sep 2026 – Present • 1 Lakh+ Engagements',
+          urlLabel: 'beginner-coders-paradise.vercel.app',
+          url: 'https://beginner-coders-paradise.vercel.app/',
+          desc: 'Unified placement preparation platform featuring Resume Builder, Communication Activities, DSA Visualizer, Company Prep, and MCQs (HTML, JS, Tailwind CSS, Node.js, Express, Excel).',
+        },
+        {
+          name: 'Health Care System',
+          meta: 'Data Scientist & Full Stack Developer • Aug 2023 – Dec 2023',
+          urlLabel: 'health-care-3q5v.onrender.com',
+          url: 'https://health-care-3q5v.onrender.com/',
+          desc: 'Symptom-based disease prediction engine using Decision Tree ML (Python, Sklearn, Flask) integrated with a full-stack doctor appointment portal (React, Node.js, Express, MongoDB, EJS).',
+        },
+        {
+          name: 'Social Media Platform',
+          meta: 'Full Stack Developer • Apr 2023 – Aug 2023',
+          urlLabel: 'github.com/anikateagrawal/Social-Media',
+          url: 'https://github.com/anikateagrawal/Social-Media',
+          desc: 'Full-stack social networking app supporting account creation, photo posts, likes, comments, and follower graphs (React, Express, MySQL).',
+        },
+        {
+          name: 'Daily Journal',
+          meta: 'Full Stack Developer • Mar 2023 – Apr 2023',
+          urlLabel: 'daily-journal-ofpt.onrender.com/journal',
+          url: 'https://daily-journal-ofpt.onrender.com/journal',
+          desc: 'Content publishing platform for writing and sharing articles, research papers, and journals (EJS, Bootstrap, Node.js, Express, MongoDB, Firebase).',
+        },
+      ];
+
+      pdfProjects.forEach((proj) => {
+        ensureSpace(14);
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(9.8);
+        doc.setTextColor(...colors.navy);
+        doc.text(proj.name, marginX, y);
+
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(8.5);
+        doc.setTextColor(...colors.accent);
+        doc.textWithLink(proj.urlLabel, pageWidth - marginX, y, { align: 'right', url: proj.url });
+
+        y += 3.9;
+        doc.setFont('helvetica', 'italic');
+        doc.setFontSize(8.5);
+        doc.setTextColor(...colors.mutedText);
+        doc.text(proj.meta, marginX, y);
+        y += 4;
+
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(9);
+        doc.setTextColor(...colors.darkText);
+        const pLines = doc.splitTextToSize(proj.desc, contentWidth);
+        doc.text(pLines, marginX, y);
+        y += pLines.length * 4 + 2.2;
+      });
+
+      // -------------------- TECHNICAL SKILLS --------------------
+      addSectionHeading('Technical Skills & Toolkit');
+      const skillRows = [
+        ['Languages & Core:', 'Java, Python, C, SQL, Data Structures & Algorithms (DSA), Competitive Programming'],
+        ['Full-Stack Web:', 'HTML, CSS, JavaScript, Bootstrap, Tailwind CSS, React, Node.js, Express, MongoDB, MySQL, Firebase, Flask, EJS'],
+        ['AI, ML & LLMs:', 'Machine Learning (Scikit-Learn, Decision Tree), LLM Training (RLHF, SFT), Prompt Engineering, ChatGPT, Gemini, NotebookLM'],
+        ['DevOps & Security:', 'JUnit, Mockito, Pytest, Nagios, Jira, PagerDuty, Docker, Zscaler Cloud Ops, Cybersecurity, Burp Suite, OWASP ZAP'],
+        ['Tools & Leadership:', 'MS Excel, MS Word, PowerPoint, Google Workspace, Data Analysis, Student Management, Technical Training, Agile'],
+      ];
+
+      skillRows.forEach(([label, val]) => {
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(9);
+        const labelW = doc.getTextWidth(label) + 2;
+        const valLines = doc.splitTextToSize(val, contentWidth - labelW);
+        const h = valLines.length * 4 + 1.2;
+        ensureSpace(h);
+
+        doc.setTextColor(...colors.navy);
+        doc.text(label, marginX, y);
+
+        doc.setFont('helvetica', 'normal');
+        doc.setTextColor(...colors.darkText);
+        doc.text(valLines, marginX + labelW, y);
+        y += h;
+      });
+
+      // -------------------- COMPETITIVE PROGRAMMING & CERTIFICATIONS --------------------
+      addSectionHeading('Competitive Programming, Achievements & Certifications');
+      addBullet('LeetCode: Knight Badge (1854 Contest Rating)  |  CodeChef: 4 Stars Div 2 (1805 Max Rating)  |  CodeForces: Specialist (1577 Max Rating).');
+      addBullet('TryHackMe: Mage Rank (Top 5% Global Cybersecurity)  |  HackerRank: Gold Certified  |  GitHub: 2,200+ Open-Source Contributions.');
+      addBullet('Infosys Springboard Verified Certifications: Java, Python, Data Structures & Algorithms (DSA), HTML, CSS, Time Management, and Agile.');
+
+      // -------------------- EDUCATION --------------------
+      addSectionHeading('Education');
+      const eduRows = [
+        ['B.Tech in Computer Science & Engineering — GLA University, Mathura', '2020 – 2024  |  9.4 CPI'],
+        ['Intermediate (ISC Board) — Sacred Heart Convent School, Mathura', '2019 – 2020  |  95%'],
+        ['High School (ICSE Board) — Sacred Heart Convent School, Mathura', '2017 – 2018  |  96.5%'],
+      ];
+
+      eduRows.forEach(([title, score]) => {
+        ensureSpace(6);
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(9.2);
+        doc.setTextColor(...colors.navy);
+        doc.text(title, marginX, y);
+
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(9);
+        doc.setTextColor(...colors.accent);
+        doc.text(score, pageWidth - marginX, y, { align: 'right' });
+        y += 4.8;
+      });
+
+      // -------------------- CRISP VECTOR PAGE FOOTERS --------------------
+      const totalPages = doc.getNumberOfPages();
+      for (let i = 1; i <= totalPages; i++) {
+        doc.setPage(i);
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(8);
+        doc.setTextColor(...colors.mutedText);
+        doc.text(
+          `Anikate Agrawal — Curriculum Vitae  |  Page ${i} of ${totalPages}`,
+          pageWidth / 2,
+          pageHeight - 7,
+          { align: 'center' }
+        );
+      }
+
+      doc.save('Anikate_Agrawal_Resume.pdf');
+      showToast('Crisp vector PDF downloaded: Anikate_Agrawal_Resume.pdf');
+    }
+
+    /* ============================================================
+       7. THREE.JS 3D CODING & SYSTEMS-ARCHITECTURE ENVIRONMENT
+       ============================================================ */
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let is3DRunning = !prefersReducedMotion;
+    let animationFrameId = null;
+
+    function createCodePanelTexture(title, accentHex, lines) {
+      const canvas = document.createElement('canvas');
+      canvas.width = 640;
+      canvas.height = 380;
+      const ctx = canvas.getContext('2d');
+
+      const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+      grad.addColorStop(0, 'rgba(10, 18, 38, 0.86)');
+      grad.addColorStop(1, 'rgba(6, 11, 26, 0.72)');
+      ctx.fillStyle = grad;
+
+      const r = 20;
+      ctx.beginPath();
+      ctx.moveTo(r, 0);
+      ctx.lineTo(canvas.width - r, 0);
+      ctx.quadraticCurveTo(canvas.width, 0, canvas.width, r);
+      ctx.lineTo(canvas.width, canvas.height - r);
+      ctx.quadraticCurveTo(canvas.width, canvas.height, canvas.width - r, canvas.height);
+      ctx.lineTo(r, canvas.height);
+      ctx.quadraticCurveTo(0, canvas.height, 0, canvas.height - r);
+      ctx.lineTo(0, r);
+      ctx.quadraticCurveTo(0, 0, r, 0);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.strokeStyle = accentHex;
+      ctx.lineWidth = 2.5;
+      ctx.globalAlpha = 0.65;
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.05)';
+      ctx.fillRect(2, 2, canvas.width - 4, 46);
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(0, 48);
+      ctx.lineTo(canvas.width, 48);
+      ctx.stroke();
+
+      const dotColors = ['#fb7185', '#fbbf24', '#34d399'];
+      dotColors.forEach((col, i) => {
+        ctx.fillStyle = col;
+        ctx.beginPath();
+        ctx.arc(26 + i * 20, 25, 6, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      ctx.font = '600 17px "JetBrains Mono", monospace';
+      ctx.fillStyle = '#e2e8f0';
+      ctx.fillText(title, 96, 31);
+
+      ctx.font = '500 18px "JetBrains Mono", monospace';
+      lines.forEach((tokens, rowIdx) => {
+        const y = 88 + rowIdx * 34;
+        ctx.fillStyle = 'rgba(148, 163, 184, 0.45)';
+        ctx.fillText(String(rowIdx + 1).padStart(2, '0'), 22, y);
+
+        let x = 62;
+        tokens.forEach(([text, color]) => {
+          ctx.fillStyle = color;
+          ctx.fillText(text, x, y);
+          x += ctx.measureText(text).width;
+        });
+      });
+
+      const texture = new THREE.CanvasTexture(canvas);
+      texture.needsUpdate = true;
+      return texture;
+    }
+
+    function createGlyphTexture(glyph, color) {
+      const canvas = document.createElement('canvas');
+      canvas.width = 128;
+      canvas.height = 128;
+      const ctx = canvas.getContext('2d');
+      ctx.font = '700 54px "JetBrains Mono", monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.shadowColor = color;
+      ctx.shadowBlur = 16;
+      ctx.fillStyle = color;
+      ctx.fillText(glyph, 64, 64);
+
+      const texture = new THREE.CanvasTexture(canvas);
+      texture.needsUpdate = true;
+      return texture;
+    }
+
+    function initThreeJS() {
+      const canvas = document.getElementById('bg-canvas');
+      if (!canvas || typeof THREE === 'undefined') return;
+
+      const scene = new THREE.Scene();
+      scene.fog = new THREE.FogExp2(0x050814, 0.018);
+
+      const camera = new THREE.PerspectiveCamera(58, window.innerWidth / window.innerHeight, 0.1, 200);
+      camera.position.set(0, 2.5, 28);
+
+      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+      scene.add(new THREE.AmbientLight(0xcbd5e1, 0.55));
+
+      const cyanLight = new THREE.PointLight(0x00f0ff, 2.2, 120);
+      cyanLight.position.set(20, 14, 18);
+      scene.add(cyanLight);
+
+      const indigoLight = new THREE.PointLight(0x818cf8, 2.0, 120);
+      indigoLight.position.set(-22, 10, 12);
+      scene.add(indigoLight);
+
+      const emeraldLight = new THREE.PointLight(0x10b981, 1.6, 100);
+      emeraldLight.position.set(0, -14, 14);
+      scene.add(emeraldLight);
+
+      const gridGeo = new THREE.PlaneGeometry(110, 110, 38, 38);
+      gridGeo.rotateX(-Math.PI / 2);
+      const gridMat = new THREE.MeshBasicMaterial({
+        color: 0x0ea5e9,
+        wireframe: true,
+        transparent: true,
+        opacity: 0.14,
+      });
+      const cyberGrid = new THREE.Mesh(gridGeo, gridMat);
+      cyberGrid.position.set(0, -14, -18);
+      scene.add(cyberGrid);
+      const gridPosAttr = gridGeo.attributes.position;
+      const gridBaseY = new Float32Array(gridPosAttr.count);
+      for (let i = 0; i < gridPosAttr.count; i++) {
+        gridBaseY[i] = gridPosAttr.getY(i);
+      }
+
+      const networkGroup = new THREE.Group();
+      scene.add(networkGroup);
+
+      const nodeCount = 26;
+      const nodePositions = [];
+      const nodeGeo = new THREE.SphereGeometry(0.28, 14, 14);
+      const nodeColors = [0x00f0ff, 0x818cf8, 0x10b981];
+
+      for (let i = 0; i < nodeCount; i++) {
+        const pos = new THREE.Vector3(
+          (Math.random() - 0.5) * 46,
+          (Math.random() - 0.5) * 26,
+          (Math.random() - 0.5) * 26 - 8
+        );
+        nodePositions.push(pos);
+
+        const nodeMat = new THREE.MeshBasicMaterial({
+          color: nodeColors[i % nodeColors.length],
+          transparent: true,
+          opacity: 0.85,
+        });
+        const nodeMesh = new THREE.Mesh(nodeGeo, nodeMat);
+        nodeMesh.position.copy(pos);
+        networkGroup.add(nodeMesh);
+      }
+
+      const edgePairs = [];
+      const linePositions = [];
+      for (let i = 0; i < nodeCount; i++) {
+        for (let j = i + 1; j < nodeCount; j++) {
+          const dist = nodePositions[i].distanceTo(nodePositions[j]);
+          if (dist < 14.5) {
+            edgePairs.push([nodePositions[i], nodePositions[j]]);
+            linePositions.push(
+              nodePositions[i].x, nodePositions[i].y, nodePositions[i].z,
+              nodePositions[j].x, nodePositions[j].y, nodePositions[j].z
+            );
+          }
+        }
+      }
+
+      const edgesGeo = new THREE.BufferGeometry();
+      edgesGeo.setAttribute('position', new THREE.Float32BufferAttribute(linePositions, 3));
+      const edgesMat = new THREE.LineBasicMaterial({
+        color: 0x38bdf8,
+        transparent: true,
+        opacity: 0.22,
+      });
+      networkGroup.add(new THREE.LineSegments(edgesGeo, edgesMat));
+
+      const packetGeo = new THREE.SphereGeometry(0.16, 10, 10);
+      const packets = [];
+      const packetCount = Math.min(22, edgePairs.length);
+      for (let i = 0; i < packetCount; i++) {
+        const pair = edgePairs[Math.floor(Math.random() * edgePairs.length)];
+        const col = nodeColors[i % nodeColors.length];
+        const pkt = new THREE.Mesh(
+          packetGeo,
+          new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.95 })
+        );
+        networkGroup.add(pkt);
+        packets.push({
+          mesh: pkt,
+          start: pair[0],
+          end: pair[1],
+          t: Math.random(),
+          speed: 0.004 + Math.random() * 0.006,
+        });
+      }
+
+      const panelConfigs = [
+        {
+          title: 'Dijkstra.java — DSA',
+          accent: '#00f0ff',
+          pos: [-16, 7.5, -5],
+          rot: [0.08, 0.32, -0.04],
+          lines: [
+            [['PriorityQueue', '#38bdf8'], ['<int[]> pq = ', '#e2e8f0'], ['new', '#c084fc'], [' PriorityQueue<>();', '#e2e8f0']],
+            [['pq.', '#e2e8f0'], ['offer', '#34d399'], ['(new int[]{0, src});', '#e2e8f0']],
+            [['while', '#c084fc'], [' (!pq.isEmpty()) {', '#e2e8f0']],
+            [['  int[] cur = pq.', '#e2e8f0'], ['poll', '#34d399'], ['();', '#e2e8f0']],
+            [['  if', '#c084fc'], [' (cur[0] > dist[cur[1]]) ', '#e2e8f0'], ['continue;', '#fb7185']],
+            [['  relaxEdges(cur, graph, pq);', '#94a3b8']],
+            [['} ', '#e2e8f0'], ['// O((V + E) log V)', '#34d399']],
+          ],
+        },
+        {
+          title: 'rlhf_cloud_ops.py — AI & Nagios',
+          accent: '#818cf8',
+          pos: [16.5, 6, -7],
+          rot: [-0.05, -0.34, 0.03],
+          lines: [
+            [['def ', '#c084fc'], ['rlhf_reward_step', '#38bdf8'], ['(prompt, policy):', '#e2e8f0']],
+            [['  score = reward_model.', '#e2e8f0'], ['evaluate', '#34d399'], ['(policy)', '#e2e8f0']],
+            [['  return ', '#c084fc'], ['ppo_optimize(prompt, score)', '#e2e8f0']],
+            [['', '#e2e8f0']],
+            [['def ', '#c084fc'], ['nagios_monitor', '#fbbf24'], ['(host):', '#e2e8f0']],
+            [['  return ', '#c084fc'], ['check_zscaler_health(host)', '#34d399']],
+            [['# Apple & Meta LLM | Zscaler Ops', '#94a3b8']],
+          ],
+        },
+        {
+          title: 'analytics.route.js — Full-Stack',
+          accent: '#10b981',
+          pos: [-15, -7, -9],
+          rot: [-0.06, 0.28, 0.03],
+          lines: [
+            [['router.', '#e2e8f0'], ['get', '#34d399'], ['("/api/placements", ', '#fbbf24'], ['async', '#c084fc'], [' (req, res) => {', '#e2e8f0']],
+            [['  const stats = ', '#c084fc'], ['await', '#38bdf8'], [' Cohort.aggregate();', '#e2e8f0']],
+            [['  res.json({', '#e2e8f0']],
+            [['    batch2026: ', '#94a3b8'], ['724', '#34d399'], [', batch2027: ', '#94a3b8'], ['562', '#34d399']],
+            [['  });', '#e2e8f0']],
+            [['}); ', '#e2e8f0'], ['// Beginner Coders Paradise', '#38bdf8']],
+          ],
+        },
+        {
+          title: 'sys_metrics.sh — Telemetry',
+          accent: '#38bdf8',
+          pos: [15.5, -7.5, -10],
+          rot: [0.06, -0.28, -0.03],
+          lines: [
+            [['$ ', '#34d399'], ['anikate --status --metrics', '#e2e8f0']],
+            [['> complexity  : ', '#94a3b8'], ['O(N log N)', '#38bdf8']],
+            [['> leetcode    : ', '#94a3b8'], ['1854 (Knight)', '#fbbf24']],
+            [['> mentored    : ', '#94a3b8'], ['2,400+ Students', '#34d399']],
+            [['> engagements : ', '#94a3b8'], ['100K+ (1 Lakh+)', '#c084fc']],
+            [['> github      : ', '#94a3b8'], ['2,200+ Commits', '#38bdf8']],
+          ],
+        },
+      ];
+
+      const codePanels = [];
+      panelConfigs.forEach((cfg, idx) => {
+        const tex = createCodePanelTexture(cfg.title, cfg.accent, cfg.lines);
+        const plane = new THREE.Mesh(
+          new THREE.PlaneGeometry(11.5, 6.8),
+          new THREE.MeshBasicMaterial({
+            map: tex,
+            transparent: true,
+            opacity: 0.42,
+            side: THREE.DoubleSide,
+            depthWrite: false,
+          })
+        );
+        plane.position.set(...cfg.pos);
+        plane.rotation.set(...cfg.rot);
+        scene.add(plane);
+        codePanels.push({ mesh: plane, baseY: cfg.pos[1], phase: idx * 1.5 });
+      });
+
+      const voxelGroup = new THREE.Group();
+      scene.add(voxelGroup);
+
+      const glassVoxelMat = new THREE.MeshPhysicalMaterial({
+        color: 0x38bdf8,
+        metalness: 0.1,
+        roughness: 0.12,
+        transparent: true,
+        opacity: 0.18,
+        clearcoat: 1.0,
+      });
+      const wireVoxelMat = new THREE.MeshBasicMaterial({
+        color: 0x818cf8,
+        wireframe: true,
+        transparent: true,
+        opacity: 0.28,
+      });
+
+      const voxelSpecs = [
+        { geo: new THREE.BoxGeometry(2.2, 2.2, 2.2), pos: [-8, 12, -14] },
+        { geo: new THREE.BoxGeometry(1.5, 1.5, 1.5), pos: [-5.6, 10.6, -13] },
+        { geo: new THREE.OctahedronGeometry(1.8, 0), pos: [8.5, 11.5, -15] },
+        { geo: new THREE.BoxGeometry(2.0, 2.0, 2.0), pos: [6, -11, -14] },
+        { geo: new THREE.OctahedronGeometry(1.5, 0), pos: [-7, -11.5, -13] },
+      ];
+
+      const voxels = voxelSpecs.map((spec, idx) => {
+        const mesh = new THREE.Mesh(spec.geo, glassVoxelMat);
+        mesh.position.set(...spec.pos);
+        const wire = new THREE.Mesh(spec.geo, wireVoxelMat);
+        wire.scale.setScalar(1.03);
+        mesh.add(wire);
+        voxelGroup.add(mesh);
+        return { mesh, speedX: 0.003 + idx * 0.0007, speedY: 0.004 + idx * 0.0005 };
+      });
+
+      const glyphs = ['{}', '</>', '=>', '01', '&&', 'λ', 'O(1)', ';'];
+      const glyphColors = ['#38bdf8', '#818cf8', '#34d399', '#cbd5e1'];
+      const glyphTextures = glyphs.map((g, i) => createGlyphTexture(g, glyphColors[i % glyphColors.length]));
+
+      const syntaxSprites = [];
+      for (let i = 0; i < 34; i++) {
+        const mat = new THREE.SpriteMaterial({
+          map: glyphTextures[i % glyphTextures.length],
+          transparent: true,
+          opacity: 0.24,
+          depthWrite: false,
+        });
+        const sprite = new THREE.Sprite(mat);
+        const scale = 1.1 + Math.random() * 1.1;
+        sprite.scale.set(scale, scale, 1);
+        sprite.position.set(
+          (Math.random() - 0.5) * 58,
+          (Math.random() - 0.5) * 38,
+          (Math.random() - 0.5) * 28 - 6
+        );
+        scene.add(sprite);
+        syntaxSprites.push({
+          sprite,
+          speedY: 0.006 + Math.random() * 0.009,
+          driftX: (Math.random() - 0.5) * 0.005,
+        });
+      }
+
+      let mouseX = 0;
+      let mouseY = 0;
+      let scrollY = 0;
+      const clock = new THREE.Clock();
+
+      window.addEventListener('mousemove', (e) => {
+        mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+        mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+      });
+
+      window.addEventListener('scroll', () => {
+        scrollY = window.scrollY;
+      }, { passive: true });
+
+      window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+
+      function renderFrame() {
+        const elapsed = clock.getElapsedTime();
+
+        for (let i = 0; i < gridPosAttr.count; i++) {
+          const x = gridPosAttr.getX(i);
+          const z = gridPosAttr.getZ(i);
+          gridPosAttr.setY(i, gridBaseY[i] + Math.sin(x * 0.14 + elapsed * 1.1) * 0.45 + Math.cos(z * 0.14 + elapsed * 0.9) * 0.45);
+        }
+        gridPosAttr.needsUpdate = true;
+
+        networkGroup.rotation.y = elapsed * 0.03;
+        packets.forEach((p) => {
+          p.t += p.speed;
+          if (p.t > 1) p.t = 0;
+          p.mesh.position.lerpVectors(p.start, p.end, p.t);
+        });
+
+        codePanels.forEach((p) => {
+          p.mesh.position.y = p.baseY + Math.sin(elapsed * 0.8 + p.phase) * 0.55;
+        });
+
+        voxels.forEach((v) => {
+          v.mesh.rotation.x += v.speedX;
+          v.mesh.rotation.y += v.speedY;
+        });
+
+        syntaxSprites.forEach((s) => {
+          s.sprite.position.y += s.speedY;
+          s.sprite.position.x += s.driftX;
+          if (s.sprite.position.y > 20) s.sprite.position.y = -20;
+        });
+
+        const targetZ = 28 - Math.min(scrollY * 0.0045, 10);
+        camera.position.x += (mouseX * 2.6 - camera.position.x) * 0.035;
+        camera.position.y += (2.5 - mouseY * 1.8 - scrollY * 0.0025 - camera.position.y) * 0.035;
+        camera.position.z += (targetZ - camera.position.z) * 0.04;
+        camera.lookAt(0, -scrollY * 0.0018, -8);
+
+        renderer.render(scene, camera);
+      }
+
+      function animate() {
+        if (!is3DRunning) return;
+        animationFrameId = requestAnimationFrame(animate);
+        renderFrame();
+      }
+
+      const toggleBtn = document.getElementById('toggle-3d-btn');
+      const motionDot = document.getElementById('motion-dot');
+      const motionLabel = document.getElementById('motion-label');
+
+      function updateToggleUI() {
+        if (is3DRunning) {
+          motionDot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
+          motionLabel.textContent = '3D On';
+        } else {
+          motionDot.className = 'w-2 h-2 rounded-full bg-slate-500';
+          motionLabel.textContent = '3D Off';
+        }
+      }
+
+      toggleBtn.addEventListener('click', () => {
+        is3DRunning = !is3DRunning;
+        updateToggleUI();
+        if (is3DRunning) {
+          animate();
+        } else if (animationFrameId) {
+          cancelAnimationFrame(animationFrameId);
+        }
+      });
+
+      updateToggleUI();
+      renderFrame();
+      if (is3DRunning) animate();
+    }
+
+    /* ============================================================
+       1. TOAST NOTIFICATIONS & CLIPBOARD HELPER
+       ============================================================ */
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+
+      const toast = document.createElement('div');
+      toast.className = 'glass-pill pointer-events-auto rounded-2xl px-4 py-3 text-xs sm:text-sm font-medium text-white flex items-center gap-2.5 border border-cyan-400/40 shadow-xl transition-all duration-300 opacity-0 translate-y-2';
+
+      const dot = document.createElement('span');
+      dot.className = 'w-2 h-2 rounded-full bg-emerald-400 shrink-0';
+
+      const textSpan = document.createElement('span');
+      textSpan.textContent = message;
+
+      toast.appendChild(dot);
+      toast.appendChild(textSpan);
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('opacity-0', 'translate-y-2');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    }
+
+    function copyToClipboard(text, label) {
+      try {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = text;
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        showToast(`${label} copied: ${text}`);
+      } catch (err) {
+        showToast(`Could not copy ${label}`);
+      }
+    }
+
+    /* ============================================================
+       2. PLACEMENT IMPACT ANALYTICS DASHBOARD
+       ============================================================ */
+    const placementData = {
+      '2026': {
+        title: 'Batch 2026 Immersion Training Outcomes',
+        subtitle: 'Executed Immersion Training Program (2025) for 2,400+ students',
+        total: '724+',
+        bars: [
+          { company: 'Capgemini', count: 312, max: 350, gradient: 'from-cyan-400 to-sky-500' },
+          { company: 'Cognizant', count: 242, max: 350, gradient: 'from-violet-400 to-indigo-500' },
+          { company: 'Accenture', count: 170, max: 350, gradient: 'from-emerald-400 to-teal-500' },
+        ],
+      },
+      '2027': {
+        title: 'Batch 2027 Placement Outcomes',
+        subtitle: 'Direct technical mentorship & placement preparation outcomes',
+        total: '562+',
+        bars: [
+          { company: 'Cognizant', count: 257, max: 300, gradient: 'from-violet-400 to-indigo-500' },
+          { company: 'Infosys', count: 167, max: 300, gradient: 'from-sky-400 to-cyan-500' },
+          { company: 'Capgemini', count: 138, max: 300, gradient: 'from-emerald-400 to-teal-500' },
+        ],
+      },
+      'combined': {
+        title: 'Combined Placement Impact (Batch 2026 & 2027)',
+        subtitle: 'Cumulative major enterprise offers across both cohorts',
+        total: '1,286+',
+        bars: [
+          { company: 'Cognizant', count: 499, max: 520, gradient: 'from-violet-400 to-indigo-500' },
+          { company: 'Capgemini', count: 450, max: 520, gradient: 'from-cyan-400 to-sky-500' },
+          { company: 'Accenture', count: 170, max: 520, gradient: 'from-emerald-400 to-teal-500' },
+          { company: 'Infosys', count: 167, max: 520, gradient: 'from-amber-400 to-orange-500' },
+        ],
+      },
+    };
+
+    function renderPlacementChart(batchKey) {
+      const data = placementData[batchKey];
+      document.getElementById('chart-title').textContent = data.title;
+      document.getElementById('chart-subtitle').textContent = data.subtitle;
+      document.getElementById('chart-total').textContent = data.total;
+
+      const container = document.getElementById('placement-bars');
+      container.innerHTML = data.bars.map((item) => {
+        const pct = Math.min(100, Math.round((item.count / item.max) * 100));
+        return `
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-sm">
+              <span class="font-medium text-white">${item.company}</span>
+              <span class="font-mono font-bold text-cyan-200">${item.count} <span class="text-xs font-normal text-slate-400">students</span></span>
+            </div>
+            <div class="w-full h-3.5 rounded-full bg-white/[0.06] border border-white/10 overflow-hidden p-0.5">
+              <div class="bar-fill h-full rounded-full bg-gradient-to-r ${item.gradient} shadow-[0_0_14px_rgba(56,189,248,0.45)]" style="width: 0%" data-width="${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      requestAnimationFrame(() => {
+        container.querySelectorAll('.bar-fill').forEach((bar) => {
+          bar.style.width = bar.dataset.width;
+        });
+      });
+    }
+
+    document.querySelectorAll('.batch-tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.batch-tab').forEach((b) => {
+          b.className = 'batch-tab px-4 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer text-slate-300 hover:text-white border border-transparent';
+        });
+        btn.className = 'batch-tab px-4 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer bg-cyan-400/20 text-cyan-200 border border-cyan-400/40';
+        renderPlacementChart(btn.dataset.batch);
+      });
+    });
+
+    /* ============================================================
+       3. PROJECT CATEGORY FILTER
+       ============================================================ */
+    document.querySelectorAll('.project-filter').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.project-filter').forEach((b) => {
+          b.className = 'project-filter px-4 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer text-slate-300 hover:text-white border border-transparent';
+        });
+        btn.className = 'project-filter px-4 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer bg-white/15 text-white border border-white/25';
+
+        const filter = btn.dataset.filter;
+        document.querySelectorAll('.project-card').forEach((card) => {
+          const cats = card.dataset.category.split(' ');
+          if (filter === 'all' || cats.includes(filter)) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    /* ============================================================
+       4. TECHNICAL SKILLS MATRIX WITH CATEGORY FILTER
+       ============================================================ */
+    const skillGroups = [
+      {
+        cat: 'languages',
+        title: 'Programming Languages',
+        accent: 'text-cyan-300',
+        items: ['Java', 'Python', 'C', 'SQL', 'DSA'],
+      },
+      {
+        cat: 'fullstack',
+        title: 'Full-Stack Web',
+        accent: 'text-sky-300',
+        items: ['HTML', 'CSS', 'JavaScript', 'Bootstrap', 'Tailwind CSS', 'React', 'Node.js', 'Express', 'MongoDB', 'MySQL', 'Firebase', 'Flask'],
+      },
+      {
+        cat: 'ai',
+        title: 'AI, ML & LLM Systems',
+        accent: 'text-violet-300',
+        items: ['Machine Learning (Sklearn)', 'Decision Tree', 'LLM (RLHF, SFT)', 'Prompt Engineering', 'ChatGPT', 'Gemini', 'NotebookLM'],
+      },
+      {
+        cat: 'devops',
+        title: 'Testing, Cloud & DevOps',
+        accent: 'text-emerald-300',
+        items: ['JUnit', 'Mockito', 'Pytest', 'Nagios', 'Jira', 'PagerDuty', 'Docker'],
+      },
+      {
+        cat: 'ai',
+        title: 'Cybersecurity',
+        accent: 'text-rose-300',
+        items: ['Cybersecurity', 'Burp Suite', 'ZAP', 'Zscaler Cloud Ops'],
+      },
+      {
+        cat: 'tools',
+        title: 'Productivity & Soft Skills',
+        accent: 'text-amber-300',
+        items: ['MS Word', 'MS Excel', 'MS PowerPoint', 'Google Slides', 'Google Docs', 'Google Classroom', 'Problem Solving', 'Time Management', 'Student Management', 'Data Analysis', 'Communication'],
+      },
+    ];
+
+    function renderSkills(filterCat) {
+      const container = document.getElementById('skills-matrix');
+      const filtered = filterCat === 'all' ? skillGroups : skillGroups.filter((g) => g.cat === filterCat);
+
+      container.innerHTML = filtered.map((group) => `
+        <div class="glass-panel rounded-3xl p-6 space-y-4">
+          <h3 class="font-display text-lg font-bold ${group.accent}">${group.title}</h3>
+          <div class="flex flex-wrap gap-2">
+            ${group.items.map((skill) => `
+              <span class="glass-chip rounded-xl px-3 py-1.5 text-xs font-mono text-slate-200">${skill}</span>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    document.querySelectorAll('.skill-tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.skill-tab').forEach((b) => {
+          b.className = 'skill-tab px-3.5 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer text-slate-300 hover:text-white border border-transparent';
+        });
+        btn.className = 'skill-tab px-3.5 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer bg-white/15 text-white border border-white/25';
+        renderSkills(btn.dataset.skillCat);
+      });
+    });
+
+    /* ============================================================
+       5. INTERACTIVE 3D TILT & CURSOR SPECULAR GLARE
+       ============================================================ */
+    function initTiltCards() {
+      const cards = document.querySelectorAll('.tilt-card');
+      cards.forEach((card) => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const centerX = rect.width / 2;
+          const centerY = rect.height / 2;
+          const rotateX = ((y - centerY) / centerY) * -6;
+          const rotateY = ((x - centerX) / centerX) * 6;
+
+          card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.015, 1.015, 1.015)`;
+          card.style.setProperty('--mouse-x', `${x}px`);
+          card.style.setProperty('--mouse-y', `${y}px`);
+        });
+
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+        });
+      });
+    }
+
+    /* ============================================================
+       6. ANIMATED COUNTERS, SCROLL REVEAL & MOBILE MENU
+       ============================================================ */
+    function animateCounters() {
+      document.querySelectorAll('.counter').forEach((el) => {
+        const target = parseFloat(el.dataset.target);
+        const decimals = parseInt(el.dataset.decimals || '0', 10);
+        const suffix = el.dataset.suffix || '';
+        const duration = 1400;
+        const startTime = performance.now();
+
+        function step(now) {
+          const progress = Math.min((now - startTime) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const current = target * eased;
+          el.textContent = (decimals > 0 ? current.toFixed(decimals) : Math.floor(current).toLocaleString()) + suffix;
+          if (progress < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      });
+    }
+
+    function initScrollObservers() {
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+      const sections = document.querySelectorAll('section[id]');
+      const navLinks = document.querySelectorAll('.nav-link');
+      const sectionObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = entry.target.getAttribute('id');
+            navLinks.forEach((link) => {
+              link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+            });
+          }
+        });
+      }, { rootMargin: '-35% 0px -55% 0px' });
+
+      sections.forEach((sec) => sectionObserver.observe(sec));
+    }
+
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    window.onload = function () {
+      renderPlacementChart('2026');
+      renderSkills('all');
+      initTiltCards();
+      animateCounters();
+      initScrollObservers();
+      initThreeJS();
+    };
+  </script>
 </body>
-
 </html>
