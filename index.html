@@ -6,6 +6,18 @@
   <title>Anikate Agrawal | Resume & Portfolio</title>
   <meta name="description" content="Resume & Portfolio of Anikate Agrawal — Teaching Associate (T&D), Full Stack & Java/LLM Developer." />
 
+  <!-- Apply saved theme immediately before first paint to prevent FOUC -->
+  <script>
+    (function () {
+      try {
+        const savedTheme = localStorage.getItem('portfolio-theme');
+        if (savedTheme === 'light') {
+          document.documentElement.classList.add('light');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
   <!-- Google Fonts: Space Grotesk, Plus Jakarta Sans, JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -17,6 +29,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
+      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
@@ -46,11 +59,75 @@
     :root {
       --bg-deep: #050814;
       --bg-mid: #0b1124;
+      --body-bg: radial-gradient(circle at 20% 0%, #0d1633 0%, #050814 55%, #040610 100%);
+      --text-main: #f1f5f9;
+      --scrim-bg: radial-gradient(ellipse 75% 65% at 50% 45%, rgba(5, 8, 20, 0.28) 0%, rgba(5, 8, 20, 0.72) 100%);
       --glass-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.025) 100%);
       --glass-bg-strong: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.04) 100%);
       --glass-border-top: rgba(255, 255, 255, 0.24);
       --glass-border-side: rgba(255, 255, 255, 0.12);
       --glass-border-bottom: rgba(255, 255, 255, 0.05);
+      --glass-shadow:
+        0 20px 50px -12px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.16),
+        inset 0 0 24px rgba(255, 255, 255, 0.02);
+      --glass-shadow-hover:
+        0 26px 60px -12px rgba(0, 0, 0, 0.78),
+        0 0 32px -8px rgba(56, 189, 248, 0.18),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.25);
+      --pill-bg: linear-gradient(135deg, rgba(15, 23, 42, 0.68) 0%, rgba(15, 23, 42, 0.48) 100%);
+      --pill-border: rgba(255, 255, 255, 0.15);
+      --pill-border-top: rgba(255, 255, 255, 0.28);
+      --pill-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      --chip-bg: rgba(255, 255, 255, 0.06);
+      --chip-border: rgba(255, 255, 255, 0.14);
+      --chip-border-top: rgba(255, 255, 255, 0.24);
+      --chip-hover-bg: rgba(255, 255, 255, 0.12);
+      --glare-core: rgba(255, 255, 255, 0.16);
+      --glare-mid: rgba(56, 189, 248, 0.06);
+      --hero-gradient: linear-gradient(135deg, #ffffff 0%, #bae6fd 45%, #c4b5fd 78%, #6ee7b7 100%);
+      --cursor-color: #22d3ee;
+      --orb-opacity: 0.34;
+      --scrollbar-track: #050814;
+      --scrollbar-thumb: rgba(148, 163, 184, 0.28);
+      --scrollbar-thumb-hover: rgba(56, 189, 248, 0.5);
+    }
+
+    html.light {
+      --bg-deep: #f8fafc;
+      --bg-mid: #eef2ff;
+      --body-bg: radial-gradient(circle at 18% 0%, #e0f2fe 0%, #f8fafc 48%, #eef2ff 100%);
+      --text-main: #0f172a;
+      --scrim-bg: radial-gradient(ellipse 78% 68% at 50% 45%, rgba(248, 250, 252, 0.22) 0%, rgba(241, 245, 249, 0.72) 100%);
+      --glass-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.80) 0%, rgba(255, 255, 255, 0.58) 100%);
+      --glass-bg-strong: linear-gradient(135deg, rgba(255, 255, 255, 0.90) 0%, rgba(255, 255, 255, 0.68) 100%);
+      --glass-border-top: rgba(255, 255, 255, 0.95);
+      --glass-border-side: rgba(148, 163, 184, 0.28);
+      --glass-border-bottom: rgba(148, 163, 184, 0.22);
+      --glass-shadow:
+        0 18px 42px -14px rgba(15, 23, 42, 0.10),
+        0 4px 14px -4px rgba(15, 23, 42, 0.05),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.95);
+      --glass-shadow-hover:
+        0 24px 52px -12px rgba(15, 23, 42, 0.15),
+        0 0 28px -8px rgba(2, 132, 199, 0.16),
+        inset 0 1px 0 0 rgba(255, 255, 255, 1);
+      --pill-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.84) 0%, rgba(248, 250, 252, 0.72) 100%);
+      --pill-border: rgba(148, 163, 184, 0.30);
+      --pill-border-top: rgba(255, 255, 255, 0.98);
+      --pill-shadow: 0 12px 32px -10px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      --chip-bg: rgba(255, 255, 255, 0.72);
+      --chip-border: rgba(148, 163, 184, 0.30);
+      --chip-border-top: rgba(255, 255, 255, 0.95);
+      --chip-hover-bg: rgba(255, 255, 255, 0.95);
+      --glare-core: rgba(255, 255, 255, 0.65);
+      --glare-mid: rgba(2, 132, 199, 0.08);
+      --hero-gradient: linear-gradient(135deg, #0f172a 0%, #0369a1 45%, #4f46e5 78%, #047857 100%);
+      --cursor-color: #0284c7;
+      --orb-opacity: 0.24;
+      --scrollbar-track: #f1f5f9;
+      --scrollbar-thumb: rgba(100, 116, 139, 0.35);
+      --scrollbar-thumb-hover: rgba(2, 132, 199, 0.55);
     }
 
     * {
@@ -58,11 +135,12 @@
     }
 
     body {
-      background: radial-gradient(circle at 20% 0%, #0d1633 0%, #050814 55%, #040610 100%);
-      color: #f1f5f9;
+      background: var(--body-bg);
+      color: var(--text-main);
       font-family: 'Plus Jakarta Sans', sans-serif;
       overflow-x: hidden;
       min-height: 100vh;
+      transition: background 0.4s ease, color 0.3s ease;
     }
 
     /* Ambient Aurora Orbs behind the glass */
@@ -78,8 +156,9 @@
       position: absolute;
       border-radius: 9999px;
       filter: blur(110px);
-      opacity: 0.34;
+      opacity: var(--orb-opacity);
       will-change: transform;
+      transition: opacity 0.4s ease;
     }
 
     .orb-cyan {
@@ -155,8 +234,8 @@
       inset: 0;
       z-index: 0;
       pointer-events: none;
-      background:
-        radial-gradient(ellipse 75% 65% at 50% 45%, rgba(5, 8, 20, 0.28) 0%, rgba(5, 8, 20, 0.72) 100%);
+      background: var(--scrim-bg);
+      transition: background 0.4s ease;
     }
 
     /* Blinking Terminal Cursor */
@@ -164,7 +243,7 @@
       display: inline-block;
       width: 7px;
       height: 1em;
-      background-color: #22d3ee;
+      background-color: var(--cursor-color);
       margin-left: 4px;
       vertical-align: -2px;
       animation: blinkCursor 1s steps(2, start) infinite;
@@ -183,43 +262,43 @@
       border-left: 1px solid var(--glass-border-side);
       border-right: 1px solid var(--glass-border-bottom);
       border-bottom: 1px solid var(--glass-border-bottom);
-      box-shadow:
-        0 20px 50px -12px rgba(0, 0, 0, 0.65),
-        inset 0 1px 0 0 rgba(255, 255, 255, 0.16),
-        inset 0 0 24px rgba(255, 255, 255, 0.02);
-      transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.25s ease;
+      box-shadow: var(--glass-shadow);
+      transition: background 0.35s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.25s ease;
     }
 
     .glass-panel:hover {
       border-top-color: rgba(255, 255, 255, 0.36);
       border-left-color: rgba(255, 255, 255, 0.2);
-      box-shadow:
-        0 26px 60px -12px rgba(0, 0, 0, 0.78),
-        0 0 32px -8px rgba(56, 189, 248, 0.18),
-        inset 0 1px 0 0 rgba(255, 255, 255, 0.25);
+      box-shadow: var(--glass-shadow-hover);
+    }
+
+    html.light .glass-panel:hover {
+      border-top-color: #ffffff;
+      border-left-color: rgba(2, 132, 199, 0.35);
     }
 
     .glass-pill {
-      background: linear-gradient(135deg, rgba(15, 23, 42, 0.68) 0%, rgba(15, 23, 42, 0.48) 100%);
+      background: var(--pill-bg);
       backdrop-filter: blur(22px) saturate(160%);
       -webkit-backdrop-filter: blur(22px) saturate(160%);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      border-top-color: rgba(255, 255, 255, 0.28);
-      box-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      border: 1px solid var(--pill-border);
+      border-top-color: var(--pill-border-top);
+      box-shadow: var(--pill-shadow);
+      transition: background 0.35s ease, border-color 0.3s ease, box-shadow 0.3s ease;
     }
 
     .glass-chip {
-      background: rgba(255, 255, 255, 0.06);
+      background: var(--chip-bg);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-top-color: rgba(255, 255, 255, 0.24);
+      border: 1px solid var(--chip-border);
+      border-top-color: var(--chip-border-top);
       transition: all 0.2s ease;
     }
 
     .glass-chip:hover {
-      background: rgba(255, 255, 255, 0.12);
-      border-color: rgba(56, 189, 248, 0.45);
+      background: var(--chip-hover-bg);
+      border-color: rgba(56, 189, 248, 0.55);
       transform: translateY(-1px);
     }
 
@@ -238,8 +317,8 @@
       transition: opacity 0.3s ease;
       background: radial-gradient(
         420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-        rgba(255, 255, 255, 0.16),
-        rgba(56, 189, 248, 0.06) 35%,
+        var(--glare-core),
+        var(--glare-mid) 35%,
         transparent 68%
       );
       z-index: 2;
@@ -274,7 +353,7 @@
 
     /* Gradient Text */
     .text-glass-gradient {
-      background: linear-gradient(135deg, #ffffff 0%, #bae6fd 45%, #c4b5fd 78%, #6ee7b7 100%);
+      background: var(--hero-gradient);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
@@ -299,6 +378,140 @@
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
     }
 
+    html.light .nav-link.active {
+      color: #0369a1;
+      background: rgba(2, 132, 199, 0.12);
+      border-color: rgba(2, 132, 199, 0.28);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    }
+
+    /* ============================================================
+       LIGHT MODE HIGH-CONTRAST SEMANTIC & UTILITY OVERRIDES
+       ============================================================ */
+    html.light .text-white {
+      color: #0f172a !important;
+    }
+    html.light .text-slate-200 {
+      color: #1e293b !important;
+    }
+    html.light .text-slate-300 {
+      color: #334155 !important;
+    }
+    html.light .text-slate-400 {
+      color: #475569 !important;
+    }
+
+    /* Crisp Jewel-Tone Accents in Light Mode */
+    html.light .text-cyan-400,
+    html.light .text-cyan-300,
+    html.light .text-cyan-200 {
+      color: #0369a1 !important;
+    }
+    html.light .text-sky-400,
+    html.light .text-sky-300,
+    html.light .text-sky-200 {
+      color: #0284c7 !important;
+    }
+    html.light .text-violet-400,
+    html.light .text-violet-300,
+    html.light .text-violet-200 {
+      color: #6d28d9 !important;
+    }
+    html.light .text-emerald-400,
+    html.light .text-emerald-300,
+    html.light .text-emerald-200 {
+      color: #047857 !important;
+    }
+    html.light .text-amber-400,
+    html.light .text-amber-300,
+    html.light .text-amber-200 {
+      color: #b45309 !important;
+    }
+    html.light .text-rose-400,
+    html.light .text-rose-300,
+    html.light .text-rose-200 {
+      color: #be123c !important;
+    }
+
+    /* Hover accent colors in Light Mode */
+    html.light .hover\:text-white:hover {
+      color: #0f172a !important;
+    }
+    html.light .hover\:text-cyan-300:hover {
+      color: #0284c7 !important;
+    }
+    html.light .hover\:text-sky-300:hover {
+      color: #0369a1 !important;
+    }
+    html.light .hover\:text-violet-300:hover,
+    html.light .group:hover .group-hover\:text-violet-300 {
+      color: #6d28d9 !important;
+    }
+    html.light .hover\:text-emerald-300:hover,
+    html.light .group:hover .group-hover\:text-emerald-300 {
+      color: #047857 !important;
+    }
+    html.light .hover\:text-amber-300:hover,
+    html.light .group:hover .group-hover\:text-amber-300 {
+      color: #b45309 !important;
+    }
+    html.light .group:hover .group-hover\:text-cyan-300 {
+      color: #0369a1 !important;
+    }
+    html.light .group:hover .group-hover\:text-sky-300 {
+      color: #0284c7 !important;
+    }
+    html.light .group:hover .group-hover\:text-rose-300 {
+      color: #be123c !important;
+    }
+
+    /* Translucent Surface & Border Adaptation in Light Mode */
+    html.light .bg-white\/\[0\.04\] {
+      background-color: rgba(15, 23, 42, 0.035) !important;
+    }
+    html.light .bg-white\/\[0\.06\] {
+      background-color: rgba(15, 23, 42, 0.06) !important;
+    }
+    html.light .bg-white\/5 {
+      background-color: rgba(15, 23, 42, 0.045) !important;
+    }
+    html.light .bg-white\/10 {
+      background-color: rgba(15, 23, 42, 0.07) !important;
+    }
+    html.light .bg-white\/15 {
+      background-color: rgba(2, 132, 199, 0.14) !important;
+    }
+    html.light .hover\:bg-white\/5:hover {
+      background-color: rgba(15, 23, 42, 0.05) !important;
+    }
+    html.light .hover\:bg-white\/10:hover {
+      background-color: rgba(15, 23, 42, 0.08) !important;
+    }
+
+    html.light .border-white\/10 {
+      border-color: rgba(15, 23, 42, 0.10) !important;
+    }
+    html.light .border-white\/15 {
+      border-color: rgba(15, 23, 42, 0.13) !important;
+    }
+    html.light .border-white\/20 {
+      border-color: rgba(15, 23, 42, 0.16) !important;
+    }
+    html.light .border-white\/25 {
+      border-color: rgba(2, 132, 199, 0.30) !important;
+    }
+    html.light .border-cosmic-950 {
+      border-color: #f8fafc !important;
+    }
+    html.light .bg-cosmic-900 {
+      background-color: #e2e8f0 !important;
+    }
+
+    /* Ensure solid gradient CTAs preserve dark ink */
+    html.light .text-slate-950 {
+      color: #090d16 !important;
+    }
+
     /* Glowing Bar Fill */
     .bar-fill {
       transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1);
@@ -309,14 +522,14 @@
       width: 8px;
     }
     ::-webkit-scrollbar-track {
-      background: #050814;
+      background: var(--scrollbar-track);
     }
     ::-webkit-scrollbar-thumb {
-      background: rgba(148, 163, 184, 0.28);
+      background: var(--scrollbar-thumb);
       border-radius: 999px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: rgba(56, 189, 248, 0.5);
+      background: var(--scrollbar-thumb-hover);
     }
   </style>
 </head>
@@ -363,6 +576,21 @@
 
       <!-- Action Buttons -->
       <div class="flex items-center gap-2">
+        <!-- Light / Dark Theme Toggle -->
+        <button id="theme-toggle-btn" type="button" title="Switch Light / Dark Mode" aria-label="Switch Light or Dark Mode"
+          class="glass-chip rounded-full px-3 py-1.5 text-xs font-mono text-amber-300 flex items-center gap-1.5 cursor-pointer">
+          <!-- Sun Icon (shown in Dark Mode to switch to Light) -->
+          <svg id="icon-sun" class="w-3.5 h-3.5 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"/>
+            <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/>
+          </svg>
+          <!-- Moon Icon (shown in Light Mode to switch to Dark) -->
+          <svg id="icon-moon" class="w-3.5 h-3.5 text-indigo-600 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+          </svg>
+          <span class="hidden sm:inline" id="theme-label">Light</span>
+        </button>
+
         <!-- 3D Motion Toggle -->
         <button id="toggle-3d-btn" type="button" title="Pause / Resume 3D Motion"
           class="glass-chip rounded-full px-3 py-1.5 text-xs font-mono text-cyan-300 flex items-center gap-1.5 cursor-pointer">
@@ -1144,6 +1372,54 @@
   <!-- ==================== INTERACTIVE JAVASCRIPT & THREE.JS ==================== -->
   <script>
     /* ============================================================
+       THEME MANAGEMENT (LIGHT & DARK MODE WITH THREE.JS SYNC)
+       ============================================================ */
+    let currentTheme = document.documentElement.classList.contains('light') ? 'light' : 'dark';
+    let onThemeSceneUpdate = null; // Hook registered by Three.js scene
+
+    function updateThemeToggleUI() {
+      const sunIcon = document.getElementById('icon-sun');
+      const moonIcon = document.getElementById('icon-moon');
+      const themeLabel = document.getElementById('theme-label');
+      if (!sunIcon || !moonIcon || !themeLabel) return;
+
+      if (currentTheme === 'light') {
+        sunIcon.classList.add('hidden');
+        moonIcon.classList.remove('hidden');
+        themeLabel.textContent = 'Dark';
+      } else {
+        sunIcon.classList.remove('hidden');
+        moonIcon.classList.add('hidden');
+        themeLabel.textContent = 'Light';
+      }
+    }
+
+    function applyTheme(theme, notify = false) {
+      currentTheme = theme;
+      if (theme === 'light') {
+        document.documentElement.classList.add('light');
+      } else {
+        document.documentElement.classList.remove('light');
+      }
+      try {
+        localStorage.setItem('portfolio-theme', theme);
+      } catch (e) {}
+
+      updateThemeToggleUI();
+      if (typeof onThemeSceneUpdate === 'function') {
+        onThemeSceneUpdate(theme);
+      }
+      if (notify) {
+        showToast(`Switched to ${theme === 'light' ? 'Light' : 'Dark'} Mode`);
+      }
+    }
+
+    document.getElementById('theme-toggle-btn').addEventListener('click', () => {
+      applyTheme(currentTheme === 'dark' ? 'light' : 'dark', true);
+    });
+    updateThemeToggleUI();
+
+    /* ============================================================
        0. CRISP VECTOR PDF RESUME GENERATOR (jsPDF - ZERO BLUR)
        ============================================================ */
     function downloadVectorResumePDF() {
@@ -1168,7 +1444,6 @@
       const contentWidth = pageWidth - marginX * 2;
       let y = marginTop;
 
-      // Color Palette (Clean High-Contrast Executive Print Theme)
       const colors = {
         navy: [15, 23, 42],
         accent: [2, 132, 199],
@@ -1210,7 +1485,6 @@
         const blockHeight = lines.length * 4.1 + 1.2;
         ensureSpace(blockHeight);
 
-        // Vector bullet dot
         doc.setFillColor(...colors.accent);
         doc.circle(marginX + 1.2, y - 1.1, 0.65, 'F');
 
@@ -1264,7 +1538,6 @@
       doc.text('Mathura, 281001, India   |   +91 9358817798   |   anikateag7316@gmail.com', marginX, y);
       y += 4.6;
 
-      // Clickable Vector Profile Links Row
       const profileLinks = [
         { label: 'GitHub', url: 'https://github.com/anikateagrawal' },
         { label: 'LinkedIn', url: 'https://www.linkedin.com/in/anikate-agrawal' },
@@ -1471,7 +1744,6 @@
         y += 4.8;
       });
 
-      // -------------------- CRISP VECTOR PAGE FOOTERS --------------------
       const totalPages = doc.getNumberOfPages();
       for (let i = 1; i <= totalPages; i++) {
         doc.setPage(i);
@@ -1497,15 +1769,31 @@
     let is3DRunning = !prefersReducedMotion;
     let animationFrameId = null;
 
-    function createCodePanelTexture(title, accentHex, lines) {
+    const lightTokenColorMap = {
+      '#e2e8f0': '#0f172a',
+      '#38bdf8': '#0369a1',
+      '#c084fc': '#6d28d9',
+      '#34d399': '#047857',
+      '#fb7185': '#be123c',
+      '#94a3b8': '#475569',
+      '#fbbf24': '#b45309',
+    };
+
+    function createCodePanelTexture(title, accentHex, lines, mode = 'dark') {
+      const isLight = mode === 'light';
       const canvas = document.createElement('canvas');
       canvas.width = 640;
       canvas.height = 380;
       const ctx = canvas.getContext('2d');
 
       const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-      grad.addColorStop(0, 'rgba(10, 18, 38, 0.86)');
-      grad.addColorStop(1, 'rgba(6, 11, 26, 0.72)');
+      if (isLight) {
+        grad.addColorStop(0, 'rgba(255, 255, 255, 0.92)');
+        grad.addColorStop(1, 'rgba(241, 245, 249, 0.84)');
+      } else {
+        grad.addColorStop(0, 'rgba(10, 18, 38, 0.86)');
+        grad.addColorStop(1, 'rgba(6, 11, 26, 0.72)');
+      }
       ctx.fillStyle = grad;
 
       const r = 20;
@@ -1522,15 +1810,15 @@
       ctx.closePath();
       ctx.fill();
 
-      ctx.strokeStyle = accentHex;
+      ctx.strokeStyle = isLight ? (lightTokenColorMap[accentHex] || accentHex) : accentHex;
       ctx.lineWidth = 2.5;
-      ctx.globalAlpha = 0.65;
+      ctx.globalAlpha = isLight ? 0.55 : 0.65;
       ctx.stroke();
       ctx.globalAlpha = 1;
 
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.05)';
+      ctx.fillStyle = isLight ? 'rgba(15, 23, 42, 0.04)' : 'rgba(255, 255, 255, 0.05)';
       ctx.fillRect(2, 2, canvas.width - 4, 46);
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
+      ctx.strokeStyle = isLight ? 'rgba(15, 23, 42, 0.12)' : 'rgba(255, 255, 255, 0.12)';
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.moveTo(0, 48);
@@ -1546,18 +1834,18 @@
       });
 
       ctx.font = '600 17px "JetBrains Mono", monospace';
-      ctx.fillStyle = '#e2e8f0';
+      ctx.fillStyle = isLight ? '#0f172a' : '#e2e8f0';
       ctx.fillText(title, 96, 31);
 
       ctx.font = '500 18px "JetBrains Mono", monospace';
       lines.forEach((tokens, rowIdx) => {
         const y = 88 + rowIdx * 34;
-        ctx.fillStyle = 'rgba(148, 163, 184, 0.45)';
+        ctx.fillStyle = isLight ? 'rgba(71, 85, 105, 0.55)' : 'rgba(148, 163, 184, 0.45)';
         ctx.fillText(String(rowIdx + 1).padStart(2, '0'), 22, y);
 
         let x = 62;
         tokens.forEach(([text, color]) => {
-          ctx.fillStyle = color;
+          ctx.fillStyle = isLight ? (lightTokenColorMap[color] || color) : color;
           ctx.fillText(text, x, y);
           x += ctx.measureText(text).width;
         });
@@ -1568,7 +1856,7 @@
       return texture;
     }
 
-    function createGlyphTexture(glyph, color) {
+    function createGlyphTexture(glyph, color, isLight = false) {
       const canvas = document.createElement('canvas');
       canvas.width = 128;
       canvas.height = 128;
@@ -1576,8 +1864,10 @@
       ctx.font = '700 54px "JetBrains Mono", monospace';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.shadowColor = color;
-      ctx.shadowBlur = 16;
+      if (!isLight) {
+        ctx.shadowColor = color;
+        ctx.shadowBlur = 16;
+      }
       ctx.fillStyle = color;
       ctx.fillText(glyph, 64, 64);
 
@@ -1591,7 +1881,7 @@
       if (!canvas || typeof THREE === 'undefined') return;
 
       const scene = new THREE.Scene();
-      scene.fog = new THREE.FogExp2(0x050814, 0.018);
+      scene.fog = new THREE.FogExp2(currentTheme === 'light' ? 0xf1f5f9 : 0x050814, 0.018);
 
       const camera = new THREE.PerspectiveCamera(58, window.innerWidth / window.innerHeight, 0.1, 200);
       camera.position.set(0, 2.5, 28);
@@ -1617,10 +1907,10 @@
       const gridGeo = new THREE.PlaneGeometry(110, 110, 38, 38);
       gridGeo.rotateX(-Math.PI / 2);
       const gridMat = new THREE.MeshBasicMaterial({
-        color: 0x0ea5e9,
+        color: currentTheme === 'light' ? 0x0284c7 : 0x0ea5e9,
         wireframe: true,
         transparent: true,
-        opacity: 0.14,
+        opacity: currentTheme === 'light' ? 0.16 : 0.14,
       });
       const cyberGrid = new THREE.Mesh(gridGeo, gridMat);
       cyberGrid.position.set(0, -14, -18);
@@ -1675,9 +1965,9 @@
       const edgesGeo = new THREE.BufferGeometry();
       edgesGeo.setAttribute('position', new THREE.Float32BufferAttribute(linePositions, 3));
       const edgesMat = new THREE.LineBasicMaterial({
-        color: 0x38bdf8,
+        color: currentTheme === 'light' ? 0x0284c7 : 0x38bdf8,
         transparent: true,
-        opacity: 0.22,
+        opacity: currentTheme === 'light' ? 0.25 : 0.22,
       });
       networkGroup.add(new THREE.LineSegments(edgesGeo, edgesMat));
 
@@ -1764,13 +2054,14 @@
 
       const codePanels = [];
       panelConfigs.forEach((cfg, idx) => {
-        const tex = createCodePanelTexture(cfg.title, cfg.accent, cfg.lines);
+        const darkTex = createCodePanelTexture(cfg.title, cfg.accent, cfg.lines, 'dark');
+        const lightTex = createCodePanelTexture(cfg.title, cfg.accent, cfg.lines, 'light');
         const plane = new THREE.Mesh(
           new THREE.PlaneGeometry(11.5, 6.8),
           new THREE.MeshBasicMaterial({
-            map: tex,
+            map: currentTheme === 'light' ? lightTex : darkTex,
             transparent: true,
-            opacity: 0.42,
+            opacity: currentTheme === 'light' ? 0.55 : 0.42,
             side: THREE.DoubleSide,
             depthWrite: false,
           })
@@ -1778,7 +2069,7 @@
         plane.position.set(...cfg.pos);
         plane.rotation.set(...cfg.rot);
         scene.add(plane);
-        codePanels.push({ mesh: plane, baseY: cfg.pos[1], phase: idx * 1.5 });
+        codePanels.push({ mesh: plane, darkTex, lightTex, baseY: cfg.pos[1], phase: idx * 1.5 });
       });
 
       const voxelGroup = new THREE.Group();
@@ -1818,15 +2109,18 @@
       });
 
       const glyphs = ['{}', '</>', '=>', '01', '&&', 'λ', 'O(1)', ';'];
-      const glyphColors = ['#38bdf8', '#818cf8', '#34d399', '#cbd5e1'];
-      const glyphTextures = glyphs.map((g, i) => createGlyphTexture(g, glyphColors[i % glyphColors.length]));
+      const darkGlyphColors = ['#38bdf8', '#818cf8', '#34d399', '#cbd5e1'];
+      const lightGlyphColors = ['#0369a1', '#4f46e5', '#047857', '#475569'];
+      const darkGlyphTextures = glyphs.map((g, i) => createGlyphTexture(g, darkGlyphColors[i % darkGlyphColors.length], false));
+      const lightGlyphTextures = glyphs.map((g, i) => createGlyphTexture(g, lightGlyphColors[i % lightGlyphColors.length], true));
 
       const syntaxSprites = [];
       for (let i = 0; i < 34; i++) {
+        const texIdx = i % glyphs.length;
         const mat = new THREE.SpriteMaterial({
-          map: glyphTextures[i % glyphTextures.length],
+          map: currentTheme === 'light' ? lightGlyphTextures[texIdx] : darkGlyphTextures[texIdx],
           transparent: true,
-          opacity: 0.24,
+          opacity: currentTheme === 'light' ? 0.30 : 0.24,
           depthWrite: false,
         });
         const sprite = new THREE.Sprite(mat);
@@ -1840,6 +2134,7 @@
         scene.add(sprite);
         syntaxSprites.push({
           sprite,
+          texIdx,
           speedY: 0.006 + Math.random() * 0.009,
           driftX: (Math.random() - 0.5) * 0.005,
         });
@@ -1905,6 +2200,32 @@
 
         renderer.render(scene, camera);
       }
+
+      // Register dynamic theme updater for the 3D scene
+      onThemeSceneUpdate = (theme) => {
+        const isLight = theme === 'light';
+        scene.fog.color.setHex(isLight ? 0xf1f5f9 : 0x050814);
+        gridMat.color.setHex(isLight ? 0x0284c7 : 0x0ea5e9);
+        gridMat.opacity = isLight ? 0.16 : 0.14;
+        edgesMat.color.setHex(isLight ? 0x0284c7 : 0x38bdf8);
+        edgesMat.opacity = isLight ? 0.25 : 0.22;
+
+        codePanels.forEach((p) => {
+          p.mesh.material.map = isLight ? p.lightTex : p.darkTex;
+          p.mesh.material.opacity = isLight ? 0.55 : 0.42;
+          p.mesh.material.needsUpdate = true;
+        });
+
+        syntaxSprites.forEach((s) => {
+          s.sprite.material.map = isLight ? lightGlyphTextures[s.texIdx] : darkGlyphTextures[s.texIdx];
+          s.sprite.material.opacity = isLight ? 0.30 : 0.24;
+          s.sprite.material.needsUpdate = true;
+        });
+
+        if (!is3DRunning) {
+          renderFrame();
+        }
+      };
 
       function animate() {
         if (!is3DRunning) return;
